@@ -1,0 +1,2 @@
+scenario,repetition,policy,status,actions_attempted,actions_changed,recovery_seconds,sla_violation_episodes,sla_unrecovered_episodes,sla_longest_recovery_seconds
+fixture,1,fixed,complete,0,0,,3,1,25

@@ -28,6 +28,7 @@ SUMMARY_FIELDS = (
     "baseline_throttled_period_ratio", "baseline_policer_drops", "telemetry_errors", "restored",
     "ready_replica_seconds_sampled", "resource_coverage_seconds",
     "ready_cpu_limit_millicore_seconds_sampled", "ready_memory_limit_mib_seconds_sampled",
+    "sla_violation_episodes", "sla_unrecovered_episodes", "sla_longest_recovery_seconds",
 )
 
 

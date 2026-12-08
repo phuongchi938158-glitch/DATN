@@ -132,18 +132,25 @@ def execute_windows(scenario, messages, controller, state, policy, settings, sus
                 continue
         plan = controller.plan(policy, summary["violation_ratio"], settings)
         intent = plan.action
+        changed = intent.replicas is not None or intent.rate_kbps is not None
         action = {
-            "window": index, "phase": phase, "started": monotonic(),
-            "changed": intent.replicas is not None or intent.rate_kbps is not None,
+            "window": index, "phase": phase, "window_start": row["start"], "window_end": row["end"],
+            "started": monotonic(), "changed": changed, "status": "pending" if changed else "held",
             "plan": asdict(plan),
         }
         actions.append(action)
-        report.write_json(output / "actions.json", actions)
-        if action["changed"]:
-            state.remember(plan)
-            applied, _ = controller.apply(plan, wait_seconds)
+        if changed:
+            report.write_json(output / "actions.json", actions)
+            try:
+                state.remember(plan)
+                applied, _ = controller.apply(plan, wait_seconds)
+            except (Exception, KeyboardInterrupt) as error:
+                action.update(status="failed", error=str(error) or type(error).__name__)
+                report.write_json(output / "actions.json", actions)
+                raise
             action["observed"] = asdict(applied)
             action["converged"] = monotonic()
+            action["status"] = "converged"
         last_action = monotonic()
         streak = 0
         report.write_json(output / "actions.json", actions)
@@ -157,7 +164,10 @@ def trial(scenario, policy, controller, env, output, target, sustained, max_repl
     settings = PolicyConfig(target, scenario.relax_rate_kbps, max_replicas)
     windows, actions = [], []
     state = None
-    metadata = {"scenario": scenario.name, "policy": policy, "status": "invalid", "settings": asdict(settings)}
+    metadata = {
+        "scenario": scenario.name, "policy": policy, "status": "invalid",
+        "settings": asdict(settings), "sustained_windows": sustained,
+    }
     try:
         before, ue = preflight(controller, env)
         metadata["before"] = asdict(before)
@@ -226,6 +236,7 @@ def trial(scenario, policy, controller, env, output, target, sustained, max_repl
         metadata["actions_attempted"] = sum(a["changed"] for a in actions)
         metadata["actions_changed"] = sum(a.get("converged") is not None for a in actions)
         metadata["recovery_seconds"] = report.recovery_seconds(windows, actions, target, sustained)
+        metadata.update(report.sla_recovery(windows, target, sustained))
         report.write_csv(output / "windows.csv", windows, WINDOW_FIELDS)
         report.write_json(output / "actions.json", actions)
         report.write_json(output / "trial.json", metadata)

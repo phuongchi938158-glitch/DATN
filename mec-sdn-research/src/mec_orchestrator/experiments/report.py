@@ -3,7 +3,7 @@
 from collections import Counter
 import csv
 import json
-from math import ceil
+from math import ceil, isfinite
 from pathlib import Path
 
 
@@ -53,6 +53,58 @@ def recovery_seconds(windows, actions, target, count):
         if streak == count:
             return window["end"] - action["converged"]
     return None
+
+
+def sla_recovery(windows, target, count=2):
+    """Measure episodes in the ordered UE window rows written to windows.csv."""
+    episodes = []
+    phase_counts = {}
+    episode = None
+    previous = None
+    streak = 0
+    for window in windows:
+        phase = window["phase"]
+        phase_counts.setdefault(phase, 0)
+        if episode is not None and phase != episode["phase"]:
+            episode = None
+        ratio = window["violation_ratio"]
+        start, end = window["start"], window["end"]
+        if not (ratio is not None and 0 <= ratio <= 1 and isfinite(start)
+                and isfinite(end) and start < end):
+            previous = None
+            streak = 0
+            continue
+        if (previous is None or previous["phase"] != phase
+                or previous["index"] + 1 != window["index"] or previous["end"] != start):
+            streak = 0
+        previous = window
+        if ratio > target:
+            streak = 0
+            if episode is None:
+                episode = {
+                    "phase": phase, "start_window": window["index"], "start": start,
+                    "status": "unrecovered", "recovery_window": None,
+                    "recovered_at": None, "duration_seconds": None,
+                }
+                episodes.append(episode)
+                phase_counts[phase] += 1
+        elif episode is not None:
+            streak += 1
+            if streak == count:
+                episode.update(
+                    status="recovered", recovery_window=window["index"],
+                    recovered_at=end, duration_seconds=end - episode["start"],
+                )
+                episode = None
+                streak = 0
+    durations = [e["duration_seconds"] for e in episodes if e["status"] == "recovered"]
+    return {
+        "sla_episodes": episodes,
+        "sla_violation_episodes_by_phase": phase_counts,
+        "sla_violation_episodes": len(episodes),
+        "sla_unrecovered_episodes": len(episodes) - len(durations),
+        "sla_longest_recovery_seconds": max(durations, default=None),
+    }
 
 
 def sampled_limit_seconds(intervals, resource, suffix):
