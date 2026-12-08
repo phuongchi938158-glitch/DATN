@@ -1,0 +1,147 @@
+{
+  "actions_attempted": 0,
+  "actions_changed": 0,
+  "after_restore": {
+    "deployment": {
+      "available": 1,
+      "desired": 1,
+      "generation_observed": true,
+      "ready": 1,
+      "ready_endpoints": 1,
+      "terminating_pods": 0,
+      "updated": 1
+    },
+    "policing": {
+      "burst_kbit": 0,
+      "rate_kbps": 0
+    }
+  },
+  "baseline_policer_drops": null,
+  "baseline_return_port_rx_mbps": 0.06260374971030477,
+  "baseline_sample_intervals": 13,
+  "baseline_throttled_period_ratio": 0.30364372469635625,
+  "before": {
+    "deployment": {
+      "available": 1,
+      "desired": 1,
+      "generation_observed": true,
+      "ready": 1,
+      "ready_endpoints": 1,
+      "terminating_pods": 0,
+      "updated": 1
+    },
+    "policing": {
+      "burst_kbit": 0,
+      "rate_kbps": 0
+    }
+  },
+  "expected_bottleneck": "compute",
+  "goodput_rps": 11.766666666666667,
+  "initial": {
+    "deployment": {
+      "available": 2,
+      "desired": 2,
+      "generation_observed": true,
+      "ready": 2,
+      "ready_endpoints": 2,
+      "terminating_pods": 0,
+      "updated": 2
+    },
+    "policing": {
+      "burst_kbit": 0,
+      "rate_kbps": 0
+    }
+  },
+  "initial_profile_supported": true,
+  "load_worker_image_id": "sha256:cc95d3746b2bb3a188c79ee0ae848e9462d90822181f41f402ff140e51f39081",
+  "offered": 360,
+  "parameters": {
+    "cooldown_seconds": 5,
+    "drain_seconds": 2,
+    "expected_bottleneck": "compute",
+    "initial_policing": {
+      "burst_kbit": 0,
+      "rate_kbps": 0
+    },
+    "initial_replicas": 2,
+    "late_ms": 50,
+    "latency_ms": 500,
+    "max_inflight": 64,
+    "name": "s1_compute",
+    "relax_rate_kbps": 20000,
+    "window_timeout": 2,
+    "windows": [
+      {
+        "iterations": 12000,
+        "offered_rps": 12,
+        "payload_bytes": 0,
+        "phase": "steady",
+        "seconds": 5
+      },
+      {
+        "iterations": 12000,
+        "offered_rps": 12,
+        "payload_bytes": 0,
+        "phase": "steady",
+        "seconds": 5
+      },
+      {
+        "iterations": 12000,
+        "offered_rps": 12,
+        "payload_bytes": 0,
+        "phase": "steady",
+        "seconds": 5
+      },
+      {
+        "iterations": 12000,
+        "offered_rps": 12,
+        "payload_bytes": 0,
+        "phase": "steady",
+        "seconds": 5
+      },
+      {
+        "iterations": 12000,
+        "offered_rps": 12,
+        "payload_bytes": 0,
+        "phase": "steady",
+        "seconds": 5
+      },
+      {
+        "iterations": 12000,
+        "offered_rps": 12,
+        "payload_bytes": 0,
+        "phase": "steady",
+        "seconds": 5
+      }
+    ]
+  },
+  "policy": "fixed",
+  "ready_cpu_limit_millicore_seconds_sampled": 27036.20802000296,
+  "ready_memory_limit_mib_seconds_sampled": 6921.269253120758,
+  "ready_replica_seconds_sampled": 54.07241604000592,
+  "recovery_seconds": null,
+  "resource_coverage_seconds": 27.03620802000296,
+  "restored": true,
+  "scenario": "s1_compute",
+  "seconds_above_target": 0,
+  "settings": {
+    "allowed_violation_ratio": 0.05,
+    "high_rate_kbps": 20000,
+    "max_replicas": 3
+  },
+  "sla_episodes": [],
+  "sla_longest_recovery_seconds": null,
+  "sla_unrecovered_episodes": 0,
+  "sla_violation_episodes": 0,
+  "sla_violation_episodes_by_phase": {
+    "steady": 0
+  },
+  "status": "complete",
+  "succeeded": 353,
+  "sustained_windows": 2,
+  "telemetry_errors": 0,
+  "telemetry_samples": 21,
+  "violation_ratio": 0.019444444444444445,
+  "violations": 7,
+  "worst_window_p95_ms": 278.09569500095677
+}

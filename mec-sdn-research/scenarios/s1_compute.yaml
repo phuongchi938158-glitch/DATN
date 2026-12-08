@@ -1,4 +1,4 @@
-# Pilot settings for calibration on this host.
+# Issue 04 pilot. At 12 RPS and 12000 iterations, 1 and 2 replicas separate at the 5% window threshold.
 scenario: s1_compute
 initial_replicas: 1
 window_seconds: 5
@@ -11,6 +11,6 @@ expected_bottleneck: compute
 phases:
 - name: steady
   windows: 6
-  offered_rps: 24
-  pbkdf2_iterations: 75000
+  offered_rps: 12
+  pbkdf2_iterations: 12000
   response_payload_bytes: 0

@@ -1,0 +1,25 @@
+scenario: s4_dynamic
+initial_replicas: 1
+window_seconds: 5
+latency_limit_ms: 500
+high_rate_kbps: 20000
+cooldown_seconds: 5
+initial_rate_kbps: 0
+initial_burst_kbit: 0
+expected_bottleneck: dynamic
+phases:
+- name: low
+  windows: 3
+  offered_rps: 6
+  pbkdf2_iterations: 75000
+  response_payload_bytes: 0
+- name: high
+  windows: 6
+  offered_rps: 24
+  pbkdf2_iterations: 75000
+  response_payload_bytes: 0
+- name: return_to_low
+  windows: 3
+  offered_rps: 6
+  pbkdf2_iterations: 75000
+  response_payload_bytes: 0

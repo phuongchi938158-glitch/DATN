@@ -1,4 +1,4 @@
-# Pilot settings for calibration on this host.
+# Issue 04 pilot. Both compute and N6 bottlenecks are observable at the initial settings.
 scenario: s3_combined
 initial_replicas: 1
 window_seconds: 5

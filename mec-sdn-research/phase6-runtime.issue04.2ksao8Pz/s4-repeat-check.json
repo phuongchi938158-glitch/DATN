@@ -1,0 +1,9 @@
+{
+  "fixed_low_good": true,
+  "fixed_high_bad": true,
+  "fixed_return_good": true,
+  "compute_low_good": true,
+  "compute_high_trigger": true,
+  "compute_high_recovery": true,
+  "compute_return_good": true
+}

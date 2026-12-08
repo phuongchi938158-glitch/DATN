@@ -43,13 +43,13 @@ class ExperimentMetricsTests(unittest.TestCase):
         rows[-1]["phase"] = "high"
         self.assertEqual(recovery_seconds(rows, actions, .05, 2), 5)
 
-    def test_s1_preserves_documented_historical_settings(self):
+    def test_s1_uses_the_calibrated_compute_only_profile(self):
         path = Path(__file__).resolve().parents[1] / "scenarios/s1_compute.yaml"
         scenario = load_scenario(path)
         self.assertEqual(scenario.latency_ms, 500)
         self.assertEqual(scenario.initial_policing, Policing(0, 0))
         self.assertEqual(scenario.initial_replicas, 1)
-        self.assertTrue(all(w.offered_rps == 24 and w.iterations == 75000 for w in scenario.windows))
+        self.assertTrue(all(w.offered_rps == 12 and w.iterations == 12000 for w in scenario.windows))
 
 
 def window_rows(*ratios):
