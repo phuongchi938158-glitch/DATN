@@ -1,0 +1,7 @@
+gnb-1  | 2026-12-08T15:26:44.572422365Z UERANSIM v3.2.7
+gnb-1  | 2026-12-08T15:26:44.574741289Z [2026-12-08 15:26:44.574] [sctp] [info] Trying to establish SCTP connection... (172.30.45.12:38412)
+gnb-1  | 2026-12-08T15:26:44.588517673Z [2026-12-08 15:26:44.587] [sctp] [info] SCTP connection established (172.30.45.12:38412)
+gnb-1  | 2026-12-08T15:26:44.589210393Z [2026-12-08 15:26:44.588] [sctp] [debug] SCTP association setup ascId[9]
+gnb-1  | 2026-12-08T15:26:44.589297280Z [2026-12-08 15:26:44.589] [ngap] [debug] Sending NG Setup Request
+gnb-1  | 2026-12-08T15:26:44.637654888Z [2026-12-08 15:26:44.637] [ngap] [debug] NG Setup Response received
+gnb-1  | 2026-12-08T15:26:44.637742894Z [2026-12-08 15:26:44.637] [ngap] [info] NG Setup procedure is successful

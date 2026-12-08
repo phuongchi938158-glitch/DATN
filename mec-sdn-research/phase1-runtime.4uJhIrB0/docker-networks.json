@@ -1,0 +1,256 @@
+[
+    {
+        "Name": "bridge",
+        "Id": "430c422bf89f2bc1ebbe0f4c615a93c5272f0b73e3d4ca2ffb185441d81a58cf",
+        "Created": "2026-12-09T03:59:44.788636145+07:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.17.0.0/16": {
+                        "IPsInUse": 3,
+                        "DynamicIPsAvailable": 65533
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "docker_open5gs_default",
+        "Id": "a9ad4909be0385e9ca50659f39d6c432adfec701a5b29d0d680e2d9a1d11c80c",
+        "Created": "2026-12-01T21:04:11.598255523+07:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.22.0.0/24",
+                    "Gateway": "172.22.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "e68927fe213bbbf12abe8be3dc0c4ea2c0d53d4e4bdfc3475eb7949708bc0680",
+            "com.docker.compose.network": "default",
+            "com.docker.compose.project": "mec-sdn-full",
+            "com.docker.compose.version": "5.1.0"
+        },
+        "Containers": {},
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.22.0.0/24": {
+                        "IPsInUse": 3,
+                        "DynamicIPsAvailable": 253
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "host",
+        "Id": "c292914b31b8cde0c1173c29f606d22938ce22dbc08523ed6c135eef1ec2e184",
+        "Created": "2025-11-18T21:12:55.135701538+07:00",
+        "Scope": "local",
+        "Driver": "host",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": null
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {}
+        }
+    },
+    {
+        "Name": "kind",
+        "Id": "7e8ab23512f90187b9ed17223b55f72b02234ecab3173034d6d0239d43cab207",
+        "Created": "2026-12-01T17:56:31.961455238+07:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": true,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "fc00:f853:ccd:e793::/64",
+                    "Gateway": "fc00:f853:ccd:e793::1"
+                },
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {},
+        "Containers": {
+            "71a1da59e31f49e02b2c471c9c06fcd1a4218136ea9483875c64a22d6d49fd44": {
+                "Name": "mec-sdn-lab-control-plane",
+                "EndpointID": "a95afe0fbec6411168cb1c11075a5b3fb49fae29cbad20c01ec29c0b53cdad66",
+                "MacAddress": "5e:5f:d9:65:72:4d",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": "fc00:f853:ccd:e793::2/64"
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    },
+                    "fc00:f853:ccd:e793::/64": {
+                        "IPsInUse": 3,
+                        "DynamicIPsAvailable": 18446744073709551613
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "mec-core-n2-n3",
+        "Id": "0285d61898607a3d03010c8d303d0930db597611643700e13fb56a20aaf21fbc",
+        "Created": "2026-12-08T21:58:05.599841075+07:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.30.45.0/24",
+                    "Gateway": "172.30.45.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "f37941816aa84dfe9cace6ad0992f3b939c3cb736f8fad7119d90f21a97755d7",
+            "com.docker.compose.network": "core",
+            "com.docker.compose.project": "mec-core",
+            "com.docker.compose.version": "5.1.0"
+        },
+        "Containers": {
+            "fba2bebf976782ba8ffd75085c5e41e5693acfcf5c13650a253061025f5d5049": {
+                "Name": "mec-core-mongo-1",
+                "EndpointID": "d97f73c9f25cb1ecc562c3f0f2223ecb4fa5d4c1eb508cc463499e9871045d78",
+                "MacAddress": "ea:02:70:f2:b7:15",
+                "IPv4Address": "172.30.45.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.45.0/24": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 252
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "none",
+        "Id": "6093eaf9759a13df2e3256c0e3ebb16287e29a56eb78afd23a074cb9b85354dd",
+        "Created": "2025-11-18T21:12:55.128217451+07:00",
+        "Scope": "local",
+        "Driver": "null",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": null
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {}
+        }
+    }
+]

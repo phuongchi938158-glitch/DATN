@@ -1,0 +1,6 @@
+Kubernetes: rejected stale expectation (exit 1)
+error: Expected replicas to be 2, was 1
+OVSDB: rejected stale expectation (exit 142)
+2026-12-08T16:27:15Z|00002|fatal_signal|WARN|terminating with signal 14 (Alarm clock)
+/usr/local/share/mec-n6/link.sh: line 7:    13 Alarm clock             ovs-vsctl --timeout=5 "$@"
+Both runtime states match the original snapshot.

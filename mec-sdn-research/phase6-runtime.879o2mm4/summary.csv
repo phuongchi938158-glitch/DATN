@@ -1,0 +1,2 @@
+scenario,repetition,policy,status,offered,violations,violation_ratio,actions_changed,recovery_seconds,initial_profile_supported,baseline_throttled_period_ratio,baseline_policer_drops,telemetry_errors,restored,ready_replica_seconds_sampled,resource_coverage_seconds
+smoke,1,fixed,complete,4,0,0.0,0,,,,,0,,0,0

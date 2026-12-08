@@ -1,0 +1,8 @@
+scp:
+  sbi:
+    server:
+    - address: 172.30.45.11
+      port: 7777
+    client:
+      nrf:
+      - uri: http://172.30.45.10:7777

@@ -1,0 +1,8 @@
+mec-n6-probe
+PING 10.46.0.1 (10.46.0.1) from 10.46.0.3 uesimtun0: 56(84) bytes of data.
+64 bytes from 10.46.0.1: icmp_seq=1 ttl=64 time=3.38 ms
+64 bytes from 10.46.0.1: icmp_seq=2 ttl=64 time=4.46 ms
+
+--- 10.46.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 3.383/3.920/4.458/0.537 ms

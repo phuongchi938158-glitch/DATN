@@ -1,0 +1,15 @@
+{
+  "mode": "ovs-dry-run",
+  "before": {
+    "rate_kbps": 0,
+    "burst_kbit": 0
+  },
+  "candidate": {
+    "rate_kbps": 10000,
+    "burst_kbit": 1000
+  },
+  "after": {
+    "rate_kbps": 0,
+    "burst_kbit": 0
+  }
+}

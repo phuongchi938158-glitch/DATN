@@ -1,0 +1,519 @@
+{
+  "name": "mec-core",
+  "networks": {
+    "core": {
+      "name": "mec-core-n2-n3",
+      "driver": "bridge",
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.30.45.0/24",
+            "gateway": "172.30.45.1"
+          }
+        ]
+      },
+      "internal": true
+    }
+  },
+  "services": {
+    "amf": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-amfd",
+        "-c",
+        "/etc/mec-core/amf.yaml"
+      ],
+      "depends_on": {
+        "scp": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.12"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "ausf": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-ausfd",
+        "-c",
+        "/etc/mec-core/ausf.yaml"
+      ],
+      "depends_on": {
+        "scp": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.15"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "bsf": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-bsfd",
+        "-c",
+        "/etc/mec-core/bsf.yaml"
+      ],
+      "depends_on": {
+        "scp": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.20"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "mongo": {
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20,
+        "start_period": "10s"
+      },
+      "image": "docker.io/library/mongo:7.0.28@sha256:d3d7c7fbbbb18f61baac3f8d13f0834c28a0e000cae444691def321d568abe47",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.2"
+        }
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "mongodb",
+          "target": "/data/db",
+          "volume": {}
+        }
+      ]
+    },
+    "nrf": {
+      "build": {
+        "context": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "BASE_IMAGE": "docker.io/library/ubuntu:24.04@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+          "FREEDIAMETER_REV": "00dfea7b542646774eba7681910554ae8300d1d9",
+          "LIBTINS_REV": "bf22438172d269e6db70e27246dffd8e1f0b96e3",
+          "OPEN5GS_ARCHIVE_SHA256": "001fa15686333301e442ae15cc64d9cd3b7c9b0125c796214968e75c1fdf1a85",
+          "OPEN5GS_COMMIT": "d9d3abdd480be96fac3bc8a997e83446648763ca",
+          "PROMETHEUS_CLIENT_C_REV": "a58ba25bf87a9b1b7c6be4e6f4c62047d620f402",
+          "USRSCTP_REV": "07f871bda23943c43c9e74cc54f25130459de830"
+        }
+      },
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-nrfd",
+        "-c",
+        "/etc/mec-core/nrf.yaml"
+      ],
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "--show-error",
+          "--http2-prior-knowledge",
+          "--max-time",
+          "3",
+          "http://172.30.45.10:7777/nnrf-nfm/v1/nf-instances"
+        ],
+        "timeout": "4s",
+        "interval": "5s",
+        "retries": 12,
+        "start_period": "5s"
+      },
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.10"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "nssf": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-nssfd",
+        "-c",
+        "/etc/mec-core/nssf.yaml"
+      ],
+      "depends_on": {
+        "scp": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.18"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "pcf": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-pcfd",
+        "-c",
+        "/etc/mec-core/pcf.yaml"
+      ],
+      "depends_on": {
+        "mongo": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "scp": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.19"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "scp": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-scpd",
+        "-c",
+        "/etc/mec-core/scp.yaml"
+      ],
+      "depends_on": {
+        "nrf": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.11"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "smf": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-smfd",
+        "-c",
+        "/etc/mec-core/smf.yaml"
+      ],
+      "depends_on": {
+        "scp": {
+          "condition": "service_started",
+          "required": true
+        },
+        "upf": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.13"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "udm": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-udmd",
+        "-c",
+        "/etc/mec-core/udm.yaml"
+      ],
+      "depends_on": {
+        "scp": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.16"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "udr": {
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/open5gs-udrd",
+        "-c",
+        "/etc/mec-core/udr.yaml"
+      ],
+      "depends_on": {
+        "mongo": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "scp": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.17"
+        }
+      },
+      "pull_policy": "never",
+      "user": "10001:10001",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "upf": {
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "/usr/local/bin/mec-upf"
+      ],
+      "devices": [
+        {
+          "source": "/dev/net/tun",
+          "target": "/dev/net/tun",
+          "permissions": "rw"
+        }
+      ],
+      "entrypoint": null,
+      "environment": {
+        "UE_GATEWAY_CIDR": "10.46.0.1/16",
+        "UE_TUN": "ogstun"
+      },
+      "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+      "networks": {
+        "core": {
+          "ipv4_address": "172.30.45.14"
+        }
+      },
+      "pull_policy": "never",
+      "sysctls": {
+        "net.ipv4.ip_forward": "1"
+      },
+      "user": "0:0",
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/home/pchi/DATN/mec-sdn-research/infrastructure/open5gs/generated/configs",
+          "target": "/etc/mec-core",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "mongodb": {
+      "name": "mec-core_mongodb"
+    }
+  },
+  "x-core": {
+    "cap_drop": [
+      "ALL"
+    ],
+    "image": "mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca",
+    "pull_policy": "never",
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "user": "10001:10001",
+    "volumes": [
+      {
+        "bind": {
+          "create_host_path": false
+        },
+        "read_only": true,
+        "source": "./generated/configs",
+        "target": "/etc/mec-core",
+        "type": "bind"
+      }
+    ]
+  }
+}

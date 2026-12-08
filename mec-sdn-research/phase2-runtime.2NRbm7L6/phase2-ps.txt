@@ -1,0 +1,3 @@
+NAME            IMAGE                                                   COMMAND                  SERVICE   CREATED         STATUS         PORTS
+mec-ran-gnb-1   mec-ueransim:1d1e154f869260b5e98f6905827b1bd9b8663afc   "nr-gnb -c /etc/mec-…"   gnb       8 seconds ago   Up 8 seconds   
+mec-ran-ue-1    mec-ueransim:1d1e154f869260b5e98f6905827b1bd9b8663afc   "nr-ue -c /etc/mec-r…"   ue        6 seconds ago   Up 5 seconds   

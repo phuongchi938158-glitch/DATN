@@ -1,0 +1,1 @@
+Build and Mongo pull succeeded. The run stopped during image inspect before starting MongoDB: Compose config --images returned 11 identical Open5GS tags, which the original command passed as one argument.

@@ -1,0 +1,14 @@
+upf:
+  pfcp:
+    server:
+    - address: 172.30.45.14
+      port: 8805
+  gtpu:
+    server:
+    - address: 172.30.45.14
+      port: 2152
+  session:
+  - subnet: 10.46.0.0/16
+    gateway: 10.46.0.1
+    dnn: internet
+    dev: ogstun

@@ -1,0 +1,2 @@
+NAME               IMAGE                                                                                                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+mec-core-mongo-1   docker.io/library/mongo:7.0.28@sha256:d3d7c7fbbbb18f61baac3f8d13f0834c28a0e000cae444691def321d568abe47   "docker-entrypoint.s…"   mongo     51 seconds ago   Up 50 seconds (healthy)   27017/tcp

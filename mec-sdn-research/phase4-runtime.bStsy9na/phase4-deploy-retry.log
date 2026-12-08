@@ -1,0 +1,42 @@
+node/mec-k8s-control-plane condition met
+clientVersion:
+  buildDate: "2025-02-12T21:26:09Z"
+  compiler: gc
+  gitCommit: 67a30c0adcf52bd3f56ff0893ce19966be12991f
+  gitTreeState: clean
+  gitVersion: v1.32.2
+  goVersion: go1.23.6
+  major: "1"
+  minor: "32"
+  platform: linux/amd64
+kustomizeVersion: v5.5.0
+serverVersion:
+  buildDate: "2025-02-12T21:19:47Z"
+  compiler: gc
+  gitCommit: 67a30c0adcf52bd3f56ff0893ce19966be12991f
+  gitTreeState: clean
+  gitVersion: v1.32.2
+  goVersion: go1.23.6
+  major: "1"
+  minor: "32"
+  platform: linux/amd64
+
+namespace/mec unchanged
+configmap/mec-settings unchanged
+service/mec unchanged
+deployment.apps/mec unchanged
+deployment "mec" successfully rolled out
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                SELECTOR
+deployment.apps/mec   1/1     1            1           112s   mec          mec-benchmark:local   app=mec
+
+NAME                       READY   STATUS    RESTARTS   AGE    IP           NODE                    NOMINATED NODE   READINESS GATES
+pod/mec-54fd6d7cff-mm29s   1/1     Running   0          112s   10.244.0.5   mec-k8s-control-plane   <none>           <none>
+
+NAME          TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE    SELECTOR
+service/mec   NodePort   10.96.157.245   <none>        8080:30080/TCP   112s   app=mec
+
+NAME                                       ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+endpointslice.discovery.k8s.io/mec-mkzxz   IPv4          8080    10.244.0.5   112s
+Confirmed NodePort 30080 and one Ready MEC Pod endpoint.
+N6: Command '('docker', 'container', 'inspect', 'mec-n6-probe')' timed out after 45 seconds
+Phase 4 stopped at exit 1

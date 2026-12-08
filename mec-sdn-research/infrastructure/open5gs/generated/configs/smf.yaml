@@ -1,0 +1,32 @@
+smf:
+  sbi:
+    server:
+    - address: 172.30.45.13
+      port: 7777
+    client:
+      scp:
+      - uri: http://172.30.45.11:7777
+  pfcp:
+    server:
+    - address: 172.30.45.13
+      port: 8805
+    client:
+      upf:
+      - address: 172.30.45.14
+        port: 8805
+  gtpc:
+    server:
+    - address: 172.30.45.13
+      port: 2123
+  gtpu:
+    server:
+    - address: 172.30.45.13
+      port: 2152
+  session:
+  - subnet: 10.46.0.0/16
+    gateway: 10.46.0.1
+    dnn: internet
+  dns:
+  - 8.8.8.8
+  - 8.8.4.4
+  mtu: 1400

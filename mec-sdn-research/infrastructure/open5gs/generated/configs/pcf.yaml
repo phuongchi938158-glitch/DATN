@@ -1,0 +1,9 @@
+pcf:
+  sbi:
+    server:
+    - address: 172.30.45.19
+      port: 7777
+    client:
+      scp:
+      - uri: http://172.30.45.11:7777
+db_uri: mongodb://172.30.45.2/open5gs

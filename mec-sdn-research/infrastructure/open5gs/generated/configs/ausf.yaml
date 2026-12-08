@@ -1,0 +1,8 @@
+ausf:
+  sbi:
+    server:
+    - address: 172.30.45.15
+      port: 7777
+    client:
+      scp:
+      - uri: http://172.30.45.11:7777

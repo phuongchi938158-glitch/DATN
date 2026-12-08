@@ -1,0 +1,137 @@
+ Image mec-ueransim:1d1e154f869260b5e98f6905827b1bd9b8663afc Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 920B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.38kB 0.0s done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 2)
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 19)
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 55B 0.0s done
+#4 DONE 0.0s
+
+#5 [build 1/3] FROM docker.io/library/ubuntu:24.04@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+#5 CACHED
+
+#6 [build 2/3] RUN apt-get update && apt-get install -y --no-install-recommends     build-essential ca-certificates cmake curl libsctp-dev ninja-build     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [build 3/3] RUN set -eu;     curl -fsSL --retry 3 "https://codeload.github.com/aligungr/UERANSIM/tar.gz/1d1e154f869260b5e98f6905827b1bd9b8663afc" -o /tmp/ueransim.tar.gz;     echo "875bf134e78a3d4c3b321405258734769c08e69d99bd10151e79dbec0e7ab91c  /tmp/ueransim.tar.gz" | sha256sum -c -;     mkdir /src;     tar -xzf /tmp/ueransim.tar.gz --strip-components=1 -C /src;     cmake -S /src -B /build -G Ninja -DCMAKE_BUILD_TYPE=Release;     cmake --build /build --parallel 2 --target nr-gnb nr-ue nr-cli
+#7 CACHED
+
+#8 [stage-1 2/6] RUN apt-get update && apt-get install -y --no-install-recommends     iproute2 iputils-ping libcap2-bin libsctp1     && rm -rf /var/lib/apt/lists/*
+#8 6.812 Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [256 kB]
+#8 6.812 Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+#8 8.402 Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+#8 8.703 Get:4 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1629 kB]
+#8 8.840 Get:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+#8 9.424 Get:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 Packages [19.3 MB]
+#8 12.72 Get:7 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [68.4 kB]
+#8 13.25 Get:8 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1609 kB]
+#8 14.49 Get:9 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2442 kB]
+#8 15.27 Get:10 http://archive.ubuntu.com/ubuntu noble/restricted amd64 Packages [117 kB]
+#8 15.28 Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 Packages [1808 kB]
+#8 15.55 Get:12 http://archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [331 kB]
+#8 16.28 Get:13 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2565 kB]
+#8 16.30 Get:14 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2233 kB]
+#8 18.04 Get:15 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1914 kB]
+#8 19.47 Get:16 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [61.2 kB]
+#8 20.43 Get:17 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
+#8 20.43 Get:18 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
+#8 20.52 Get:19 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+#8 20.82 Fetched 34.8 MB in 15s (2355 kB/s)
+#8 20.82 Reading package lists...
+#8 22.58 Reading package lists...
+#8 24.16 Building dependency tree...
+#8 24.46 Reading state information...
+#8 24.82 The following additional packages will be installed:
+#8 24.82   libbpf1 libelf1t64 libmnl0 libxtables12
+#8 24.82 Suggested packages:
+#8 24.82   iproute2-doc python3:any lksctp-tools
+#8 24.82 Recommended packages:
+#8 24.82   libatm1t64 libpam-cap
+#8 24.87 The following NEW packages will be installed:
+#8 24.88   iproute2 iputils-ping libbpf1 libcap2-bin libelf1t64 libmnl0 libsctp1
+#8 24.88   libxtables12
+#8 25.84 0 upgraded, 8 newly installed, 0 to remove and 9 not upgraded.
+#8 25.84 Need to get 1480 kB of archives.
+#8 25.84 After this operation, 4193 kB of additional disk space will be used.
+#8 25.84 Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libelf1t64 amd64 0.190-1.1ubuntu0.2 [58.0 kB]
+#8 27.01 Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libbpf1 amd64 1:1.3.0-2build2 [166 kB]
+#8 27.73 Get:3 http://archive.ubuntu.com/ubuntu noble/main amd64 libmnl0 amd64 1.0.5-2build1 [12.3 kB]
+#8 27.76 Get:4 http://archive.ubuntu.com/ubuntu noble/main amd64 libxtables12 amd64 1.8.10-3ubuntu2 [35.7 kB]
+#8 29.47 Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libcap2-bin amd64 1:2.66-5ubuntu2.4 [34.1 kB]
+#8 29.63 Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 iproute2 amd64 6.1.0-1ubuntu6.4 [1120 kB]
+#8 31.12 Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 iputils-ping amd64 3:20240117-1ubuntu0.1 [44.6 kB]
+#8 31.33 Get:8 http://archive.ubuntu.com/ubuntu noble/main amd64 libsctp1 amd64 1.0.19+dfsg-2build1 [9146 B]
+#8 32.09 debconf: delaying package configuration, since apt-utils is not installed
+#8 32.27 Fetched 1480 kB in 6s (229 kB/s)
+#8 32.39 Selecting previously unselected package libelf1t64:amd64.
+#8 32.39 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4381 files and directories currently installed.)
+#8 32.46 Preparing to unpack .../0-libelf1t64_0.190-1.1ubuntu0.2_amd64.deb ...
+#8 32.47 Unpacking libelf1t64:amd64 (0.190-1.1ubuntu0.2) ...
+#8 32.59 Selecting previously unselected package libbpf1:amd64.
+#8 32.60 Preparing to unpack .../1-libbpf1_1%3a1.3.0-2build2_amd64.deb ...
+#8 32.61 Unpacking libbpf1:amd64 (1:1.3.0-2build2) ...
+#8 32.73 Selecting previously unselected package libmnl0:amd64.
+#8 32.74 Preparing to unpack .../2-libmnl0_1.0.5-2build1_amd64.deb ...
+#8 32.74 Unpacking libmnl0:amd64 (1.0.5-2build1) ...
+#8 32.85 Selecting previously unselected package libxtables12:amd64.
+#8 32.86 Preparing to unpack .../3-libxtables12_1.8.10-3ubuntu2_amd64.deb ...
+#8 32.86 Unpacking libxtables12:amd64 (1.8.10-3ubuntu2) ...
+#8 32.98 Selecting previously unselected package libcap2-bin.
+#8 32.98 Preparing to unpack .../4-libcap2-bin_1%3a2.66-5ubuntu2.4_amd64.deb ...
+#8 32.99 Unpacking libcap2-bin (1:2.66-5ubuntu2.4) ...
+#8 33.13 Selecting previously unselected package iproute2.
+#8 33.14 Preparing to unpack .../5-iproute2_6.1.0-1ubuntu6.4_amd64.deb ...
+#8 33.14 Unpacking iproute2 (6.1.0-1ubuntu6.4) ...
+#8 33.45 Selecting previously unselected package iputils-ping.
+#8 33.46 Preparing to unpack .../6-iputils-ping_3%3a20240117-1ubuntu0.1_amd64.deb ...
+#8 33.46 Unpacking iputils-ping (3:20240117-1ubuntu0.1) ...
+#8 33.59 Selecting previously unselected package libsctp1:amd64.
+#8 33.60 Preparing to unpack .../7-libsctp1_1.0.19+dfsg-2build1_amd64.deb ...
+#8 33.60 Unpacking libsctp1:amd64 (1.0.19+dfsg-2build1) ...
+#8 33.73 Setting up libelf1t64:amd64 (0.190-1.1ubuntu0.2) ...
+#8 33.75 Setting up libcap2-bin (1:2.66-5ubuntu2.4) ...
+#8 33.76 Setting up libmnl0:amd64 (1.0.5-2build1) ...
+#8 33.77 Setting up libxtables12:amd64 (1.8.10-3ubuntu2) ...
+#8 33.79 Setting up libsctp1:amd64 (1.0.19+dfsg-2build1) ...
+#8 33.81 Setting up iputils-ping (3:20240117-1ubuntu0.1) ...
+#8 33.86 Setting up libbpf1:amd64 (1:1.3.0-2build2) ...
+#8 33.88 Setting up iproute2 (6.1.0-1ubuntu6.4) ...
+#8 34.31 debconf: unable to initialize frontend: Dialog
+#8 34.31 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#8 34.31 debconf: falling back to frontend: Readline
+#8 34.31 debconf: unable to initialize frontend: Readline
+#8 34.31 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.38.2 /usr/local/share/perl/5.38.2 /usr/lib/x86_64-linux-gnu/perl5/5.38 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.38 /usr/share/perl/5.38 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+#8 34.31 debconf: falling back to frontend: Teletype
+#8 34.48 Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+#8 DONE 34.8s
+
+#9 [stage-1 3/6] RUN if [ -n "$(getcap /usr/bin/ping)" ]; then setcap -r /usr/bin/ping; fi
+#9 DONE 1.0s
+
+#10 [stage-1 4/6] COPY --from=build /build/nr-gnb /build/nr-ue /build/nr-cli /usr/local/bin/
+#10 DONE 0.1s
+
+#11 [stage-1 5/6] COPY --from=build /src/LICENSE /usr/local/share/doc/ueransim/LICENSE
+#11 DONE 0.0s
+
+#12 [stage-1 6/6] WORKDIR /tmp
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers 0.1s done
+#13 writing image sha256:2e3814e23a73474894fd4c6c24dfc16490b487cd86b36caf90368c5163b0782d done
+#13 naming to docker.io/library/mec-ueransim:1d1e154f869260b5e98f6905827b1bd9b8663afc done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mec-ueransim:1d1e154f869260b5e98f6905827b1bd9b8663afc Built 

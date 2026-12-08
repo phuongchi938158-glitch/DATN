@@ -1,0 +1,4 @@
+amf-1  | 2026-12-08T15:26:44.593494903Z [32m12/08 15:26:44.588[0m: [[33mamf[0m] [1;32mINFO[0m: gNB-N2 accepted[172.30.45.30]:55750 in ng-path module (../src/amf/ngap-sctp.c:113)
+amf-1  | 2026-12-08T15:26:44.593997397Z [32m12/08 15:26:44.589[0m: [[33mamf[0m] [1;32mINFO[0m: gNB-N2 accepted[172.30.45.30] in master_sm module (../src/amf/amf-sm.c:894)
+amf-1  | 2026-12-08T15:26:44.625153504Z [32m12/08 15:26:44.624[0m: [[33mamf[0m] [1;32mINFO[0m: [Added] Number of gNBs is now 1 (../src/amf/context.c:1277)
+amf-1  | 2026-12-08T15:26:44.627904171Z [32m12/08 15:26:44.627[0m: [[33mamf[0m] [1;32mINFO[0m: gNB-N2[172.30.45.30] max_num_of_ostreams : 10 (../src/amf/amf-sm.c:941)

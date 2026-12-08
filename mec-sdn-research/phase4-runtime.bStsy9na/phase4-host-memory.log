@@ -1,0 +1,1 @@
+Killed /user.slice/user-1000.slice/user@1000.service/app.slice/app-gnome-google\x2dchrome-7825.scope due to memory pressure for /user.slice/user-1000.slice/user@1000.service being 92.80% > 50.00% for > 20s with reclaim activity

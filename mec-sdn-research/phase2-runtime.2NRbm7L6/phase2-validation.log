@@ -1,0 +1,22 @@
+ Container mec-ran-gnb-1 Recreate 
+ Container mec-ran-gnb-1 Recreated 
+ Container mec-ran-gnb-1 Starting 
+ Container mec-ran-gnb-1 Started 
+gnb-1  | 2026-12-08T15:28:18.226726137Z [2026-12-08 15:28:18.226] [ngap] [info] NG Setup procedure is successful
+ Container mec-ran-ue-1 Recreate 
+ Container mec-ran-ue-1 Recreated 
+ Container mec-ran-ue-1 Starting 
+ Container mec-ran-ue-1 Started 
+ue-1  | 2026-12-08T15:28:21.355860370Z [2026-12-08 15:28:21.355] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.46.0.3] is up.
+ue-1  | 2026-12-08T15:28:21.047697229Z [2026-12-08 15:28:21.047] [nas] [debug] Registration accept received
+ue-1  | 2026-12-08T15:28:21.345114429Z [2026-12-08 15:28:21.344] [nas] [debug] PDU Session Establishment Accept received
+[{"ifindex":3,"ifname":"uesimtun0","flags":["POINTOPOINT","PROMISC","NOTRAILERS","UP","LOWER_UP"],"mtu":1400,"qdisc":"fq_codel","operstate":"UNKNOWN","group":"default","txqlen":500,"addr_info":[{"family":"inet","local":"10.46.0.3","prefixlen":16,"scope":"global","label":"uesimtun0","valid_life_time":4294967295,"preferred_life_time":4294967295}]}]
+10.46.0.1 dev uesimtun0 src 10.46.0.3 uid 0 
+PING 10.46.0.1 (10.46.0.1) from 10.46.0.3 uesimtun0: 56(84) bytes of data.
+64 bytes from 10.46.0.1: icmp_seq=1 ttl=64 time=1.95 ms
+64 bytes from 10.46.0.1: icmp_seq=2 ttl=64 time=6.61 ms
+64 bytes from 10.46.0.1: icmp_seq=3 ttl=64 time=5.73 ms
+
+--- 10.46.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 1.946/4.761/6.607/2.022 ms

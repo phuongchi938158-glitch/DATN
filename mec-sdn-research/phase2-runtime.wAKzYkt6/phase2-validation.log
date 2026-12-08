@@ -1,0 +1,11 @@
+ Container mec-ran-gnb-1 Creating 
+ Container mec-ran-gnb-1 Created 
+ Container mec-ran-gnb-1 Starting 
+ Container mec-ran-gnb-1 Started 
+gnb-1  | 2026-12-08T15:26:44.637742894Z [2026-12-08 15:26:44.637] [ngap] [info] NG Setup procedure is successful
+ Container mec-ran-ue-1 Creating 
+ Container mec-ran-ue-1 Created 
+ Container mec-ran-ue-1 Starting 
+ Container mec-ran-ue-1 Started 
+Expected TUN interface[ in ue log
+Validation failed (exit 1). Evidence: /home/pchi/DATN/mec-sdn-research/phase2-runtime.wAKzYkt6

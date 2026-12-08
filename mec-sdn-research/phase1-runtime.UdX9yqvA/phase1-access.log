@@ -1,0 +1,18 @@
+Docker access checks in Codex sandbox
+server= arch=
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
+docker info exit=1
+sudo: /etc/sudo.conf is owned by uid 65534, should be 0
+sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.
+sudo docker info exit=1
+test -c /dev/net/tun exit=1
+
+Host Docker access check outside the sandbox
+Automatic permission review timed out before the command could run.
+A single retry was requested for read-only Docker daemon version inspection.
+
+Read-only retry ran outside the sandbox and returned exit 1: sudo: a password is required
+
+Direct Docker access outside sandbox succeeded: Docker Engine 29.10.0
+First runtime attempt exited 1 in Phase 1 preflight: Subnet overlap: 10.45.0.0/16 (host route via ogstun). Build and Compose up did not run.

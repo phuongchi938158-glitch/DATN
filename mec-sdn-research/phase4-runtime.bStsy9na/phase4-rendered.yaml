@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mec
+---
+apiVersion: v1
+data:
+  MEC_DEFAULT_ITERATIONS: "75000"
+  MEC_MAX_INFLIGHT: "2"
+  MEC_MAX_ITERATIONS: "300000"
+  MEC_MAX_PAYLOAD_BYTES: "1048576"
+  MEC_PORT: "8080"
+kind: ConfigMap
+metadata:
+  name: mec-settings
+  namespace: mec
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mec
+  namespace: mec
+spec:
+  externalTrafficPolicy: Local
+  ports:
+  - name: http
+    nodePort: 30080
+    port: 8080
+    targetPort: http
+  selector:
+    app: mec
+  type: NodePort
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mec
+  namespace: mec
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mec
+  template:
+    metadata:
+      labels:
+        app: mec
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: POD_ID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        envFrom:
+        - configMapRef:
+            name: mec-settings
+        image: mec-benchmark:local
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        name: mec
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 500m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault

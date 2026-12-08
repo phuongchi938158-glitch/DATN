@@ -1,0 +1,6 @@
+{
+  error: 'Subscriber provisioning failed',
+  stage: 'subscriber readback',
+  type: 'TypeError',
+  mongoCode: undefined
+}

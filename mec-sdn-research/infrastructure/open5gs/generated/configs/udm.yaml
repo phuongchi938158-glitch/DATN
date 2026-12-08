@@ -1,0 +1,8 @@
+udm:
+  sbi:
+    server:
+    - address: 172.30.45.16
+      port: 7777
+    client:
+      scp:
+      - uri: http://172.30.45.11:7777

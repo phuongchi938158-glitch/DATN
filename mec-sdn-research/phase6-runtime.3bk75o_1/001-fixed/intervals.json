@@ -1,0 +1,80 @@
+[
+  {
+    "cpu": {
+      "2dc90047-66bc-45c4-ae7c-e351e2d476c9/containerd://57999e3b0fbb1c616bfbce19c964aac1e6a70b3ed97033d333ccb24fba3b470f": {
+        "nr_periods": 9,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "usage_usec": 92581
+      }
+    },
+    "end": 9550.9421664,
+    "policer": null,
+    "ready_limits": [
+      {
+        "cpu": "500m",
+        "memory": "128Mi"
+      }
+    ],
+    "ready_replicas": 1,
+    "start": 9548.61732934,
+    "traffic": {
+      "rx_bytes": 2040,
+      "rx_packets": 15,
+      "tx_bytes": 1278,
+      "tx_packets": 15
+    }
+  },
+  {
+    "cpu": {
+      "2dc90047-66bc-45c4-ae7c-e351e2d476c9/containerd://57999e3b0fbb1c616bfbce19c964aac1e6a70b3ed97033d333ccb24fba3b470f": {
+        "nr_periods": 9,
+        "nr_throttled": 3,
+        "throttled_usec": 111693,
+        "usage_usec": 190217
+      }
+    },
+    "end": 9553.389776979,
+    "policer": null,
+    "ready_limits": [
+      {
+        "cpu": "500m",
+        "memory": "128Mi"
+      }
+    ],
+    "ready_replicas": 1,
+    "start": 9550.9421664,
+    "traffic": {
+      "rx_bytes": 722,
+      "rx_packets": 6,
+      "tx_bytes": 468,
+      "tx_packets": 6
+    }
+  },
+  {
+    "cpu": {
+      "2dc90047-66bc-45c4-ae7c-e351e2d476c9/containerd://57999e3b0fbb1c616bfbce19c964aac1e6a70b3ed97033d333ccb24fba3b470f": {
+        "nr_periods": 8,
+        "nr_throttled": 3,
+        "throttled_usec": 251745,
+        "usage_usec": 203069
+      }
+    },
+    "end": 9554.563424762,
+    "policer": null,
+    "ready_limits": [
+      {
+        "cpu": "500m",
+        "memory": "128Mi"
+      }
+    ],
+    "ready_replicas": 1,
+    "start": 9553.389776979,
+    "traffic": {
+      "rx_bytes": 0,
+      "rx_packets": 0,
+      "tx_bytes": 0,
+      "tx_packets": 0
+    }
+  }
+]

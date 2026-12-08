@@ -1,0 +1,149 @@
+ Container mec-core-ausf-1 Stopping 
+ Container mec-core-bsf-1 Stopping 
+ Container mec-core-amf-1 Stopping 
+ Container mec-core-pcf-1 Stopping 
+ Container mec-core-udr-1 Stopping 
+ Container mec-core-udm-1 Stopping 
+ Container mec-core-nssf-1 Stopping 
+ Container mec-core-smf-1 Stopping 
+ Container mec-core-pcf-1 Stopped 
+ Container mec-core-pcf-1 Removing 
+ Container mec-core-amf-1 Stopped 
+ Container mec-core-amf-1 Removing 
+ Container mec-core-udr-1 Stopped 
+ Container mec-core-udr-1 Removing 
+ Container mec-core-smf-1 Stopped 
+ Container mec-core-smf-1 Removing 
+ Container mec-core-nssf-1 Stopped 
+ Container mec-core-nssf-1 Removing 
+ Container mec-core-ausf-1 Stopped 
+ Container mec-core-ausf-1 Removing 
+ Container mec-core-amf-1 Removed 
+ Container mec-core-udm-1 Stopped 
+ Container mec-core-udm-1 Removing 
+ Container mec-core-bsf-1 Stopped 
+ Container mec-core-bsf-1 Removing 
+ Container mec-core-ausf-1 Removed 
+ Container mec-core-bsf-1 Removed 
+ Container mec-core-nssf-1 Removed 
+ Container mec-core-smf-1 Removed 
+ Container mec-core-udr-1 Removed 
+ Container mec-core-upf-1 Stopping 
+ Container mec-core-udm-1 Removed 
+ Container mec-core-pcf-1 Removed 
+ Container mec-core-mongo-1 Stopping 
+ Container mec-core-scp-1 Stopping 
+ Container mec-core-scp-1 Stopped 
+ Container mec-core-scp-1 Removing 
+ Container mec-core-upf-1 Stopped 
+ Container mec-core-upf-1 Removing 
+ Container mec-core-scp-1 Removed 
+ Container mec-core-nrf-1 Stopping 
+ Container mec-core-upf-1 Removed 
+ Container mec-core-mongo-1 Stopped 
+ Container mec-core-mongo-1 Removing 
+ Container mec-core-mongo-1 Removed 
+ Container mec-core-nrf-1 Stopped 
+ Container mec-core-nrf-1 Removing 
+ Container mec-core-nrf-1 Removed 
+ Network mec-core-n2-n3 Removing 
+ Network mec-core-n2-n3 Removed 
+name=mec-core_mongodb driver=local
+ Network mec-core-n2-n3 Creating 
+ Network mec-core-n2-n3 Created 
+ Container mec-core-mongo-1 Creating 
+ Container mec-core-mongo-1 Created 
+ Container mec-core-mongo-1 Starting 
+ Container mec-core-mongo-1 Started 
+ Container mec-core-mongo-1 Waiting 
+ Container mec-core-mongo-1 Healthy 
+{"ok":1,"count":1,"subscribers":[{"_id":{"$oid":"6b181b0f7ec74aad08e6886c"},"slice":[{"sst":1,"sd":"000001","session":[{"name":"internet","type":1}]}]}]}
+Subscriber snapshot diff exit=0
+ Container mec-core-nrf-1 Creating 
+ Container mec-core-upf-1 Creating 
+ Container mec-core-mongo-1 Running 
+ Container mec-core-upf-1 Created 
+ Container mec-core-nrf-1 Created 
+ Container mec-core-scp-1 Creating 
+ Container mec-core-scp-1 Created 
+ Container mec-core-nssf-1 Creating 
+ Container mec-core-udm-1 Creating 
+ Container mec-core-amf-1 Creating 
+ Container mec-core-ausf-1 Creating 
+ Container mec-core-udr-1 Creating 
+ Container mec-core-pcf-1 Creating 
+ Container mec-core-bsf-1 Creating 
+ Container mec-core-smf-1 Creating 
+ Container mec-core-bsf-1 Created 
+ Container mec-core-amf-1 Created 
+ Container mec-core-nssf-1 Created 
+ Container mec-core-udm-1 Created 
+ Container mec-core-pcf-1 Created 
+ Container mec-core-ausf-1 Created 
+ Container mec-core-udr-1 Created 
+ Container mec-core-smf-1 Created 
+ Container mec-core-upf-1 Starting 
+ Container mec-core-nrf-1 Starting 
+ Container mec-core-upf-1 Started 
+ Container mec-core-nrf-1 Started 
+ Container mec-core-nrf-1 Waiting 
+ Container mec-core-nrf-1 Healthy 
+ Container mec-core-scp-1 Starting 
+ Container mec-core-scp-1 Started 
+ Container mec-core-nssf-1 Starting 
+ Container mec-core-mongo-1 Waiting 
+ Container mec-core-ausf-1 Starting 
+ Container mec-core-bsf-1 Starting 
+ Container mec-core-smf-1 Starting 
+ Container mec-core-amf-1 Starting 
+ Container mec-core-mongo-1 Waiting 
+ Container mec-core-udm-1 Starting 
+ Container mec-core-mongo-1 Healthy 
+ Container mec-core-udr-1 Starting 
+ Container mec-core-mongo-1 Healthy 
+ Container mec-core-pcf-1 Starting 
+ Container mec-core-nssf-1 Started 
+ Container mec-core-amf-1 Started 
+ Container mec-core-udm-1 Started 
+ Container mec-core-bsf-1 Started 
+ Container mec-core-smf-1 Started 
+ Container mec-core-ausf-1 Started 
+ Container mec-core-udr-1 Started 
+ Container mec-core-pcf-1 Started 
+ Container mec-core-udm-1 Waiting 
+ Container mec-core-mongo-1 Waiting 
+ Container mec-core-upf-1 Waiting 
+ Container mec-core-ausf-1 Waiting 
+ Container mec-core-pcf-1 Waiting 
+ Container mec-core-bsf-1 Waiting 
+ Container mec-core-amf-1 Waiting 
+ Container mec-core-nrf-1 Waiting 
+ Container mec-core-scp-1 Waiting 
+ Container mec-core-smf-1 Waiting 
+ Container mec-core-nssf-1 Waiting 
+ Container mec-core-udr-1 Waiting 
+ Container mec-core-nssf-1 Healthy 
+ Container mec-core-smf-1 Healthy 
+ Container mec-core-amf-1 Healthy 
+ Container mec-core-nrf-1 Healthy 
+ Container mec-core-udr-1 Healthy 
+ Container mec-core-bsf-1 Healthy 
+ Container mec-core-ausf-1 Healthy 
+ Container mec-core-udm-1 Healthy 
+ Container mec-core-scp-1 Healthy 
+ Container mec-core-upf-1 Healthy 
+ Container mec-core-pcf-1 Healthy 
+ Container mec-core-mongo-1 Healthy 
+NAME               IMAGE                                                                                                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+mec-core-amf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   amf       10 seconds ago   Up 2 seconds              
+mec-core-ausf-1    mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   ausf      10 seconds ago   Up 2 seconds              
+mec-core-bsf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   bsf       10 seconds ago   Up 2 seconds              
+mec-core-mongo-1   docker.io/library/mongo:7.0.28@sha256:d3d7c7fbbbb18f61baac3f8d13f0834c28a0e000cae444691def321d568abe47   "docker-entrypoint.s…"   mongo     25 seconds ago   Up 23 seconds (healthy)   27017/tcp
+mec-core-nrf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   nrf       10 seconds ago   Up 9 seconds (healthy)    
+mec-core-nssf-1    mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   nssf      10 seconds ago   Up 2 seconds              
+mec-core-pcf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   pcf       10 seconds ago   Up 1 second               
+mec-core-scp-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   scp       10 seconds ago   Up 3 seconds              
+mec-core-smf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   smf       10 seconds ago   Up 2 seconds              
+mec-core-udm-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   udm       10 seconds ago   Up 2 seconds              
+mec-core-udr-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   udr       10 seconds ago   Up 1 second               
+mec-core-upf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/mec-…"   upf       10 seconds ago   Up 9 seconds              

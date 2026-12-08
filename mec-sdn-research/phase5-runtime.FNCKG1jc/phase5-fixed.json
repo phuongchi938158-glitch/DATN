@@ -1,0 +1,44 @@
+{
+  "mode": "validate",
+  "policy": "fixed",
+  "observation": {
+    "violation_ratio": 0.4,
+    "replicas": 1,
+    "rate_kbps": 0
+  },
+  "before": {
+    "deployment": {
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "ready_endpoints": 1,
+      "terminating_pods": 0,
+      "generation_observed": true
+    },
+    "policing": {
+      "rate_kbps": 0,
+      "burst_kbit": 0
+    }
+  },
+  "action": {
+    "reason": "Fixed baseline",
+    "replicas": null,
+    "rate_kbps": null
+  },
+  "after": {
+    "deployment": {
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "ready_endpoints": 1,
+      "terminating_pods": 0,
+      "generation_observed": true
+    },
+    "policing": {
+      "rate_kbps": 0,
+      "burst_kbit": 0
+    }
+  }
+}

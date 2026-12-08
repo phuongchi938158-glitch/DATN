@@ -1,0 +1,11 @@
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                SELECTOR
+deployment.apps/mec   1/1     1            1           112s   mec          mec-benchmark:local   app=mec
+
+NAME                       READY   STATUS    RESTARTS   AGE    IP           NODE                    NOMINATED NODE   READINESS GATES
+pod/mec-54fd6d7cff-mm29s   1/1     Running   0          112s   10.244.0.5   mec-k8s-control-plane   <none>           <none>
+
+NAME          TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE    SELECTOR
+service/mec   NodePort   10.96.157.245   <none>        8080:30080/TCP   112s   app=mec
+
+NAME                                       ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+endpointslice.discovery.k8s.io/mec-mkzxz   IPv4          8080    10.244.0.5   112s

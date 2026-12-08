@@ -1,0 +1,17 @@
+ Container mec-ran-gnb-1 Recreate 
+ Container mec-ran-gnb-1 Recreated 
+ Container mec-ran-gnb-1 Starting 
+ Container mec-ran-gnb-1 Started 
+gnb-1  | 2026-12-08T15:27:17.083952225Z [2026-12-08 15:27:17.081] [ngap] [info] NG Setup procedure is successful
+ Container mec-ran-ue-1 Recreate 
+ Container mec-ran-ue-1 Recreated 
+ Container mec-ran-ue-1 Starting 
+ Container mec-ran-ue-1 Started 
+ue-1  | 2026-12-08T15:27:19.339539273Z [2026-12-08 15:27:19.339] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.46.0.2] is up.
+ue-1  | 2026-12-08T15:27:18.972537843Z [2026-12-08 15:27:18.972] [nas] [debug] Registration accept received
+ue-1  | 2026-12-08T15:27:19.335996269Z [2026-12-08 15:27:19.335] [nas] [debug] PDU Session Establishment Accept received
+[{"ifindex":3,"ifname":"uesimtun0","flags":["POINTOPOINT","PROMISC","NOTRAILERS","UP","LOWER_UP"],"mtu":1400,"qdisc":"fq_codel","operstate":"UNKNOWN","group":"default","txqlen":500,"addr_info":[{"family":"inet","local":"10.46.0.2","prefixlen":16,"scope":"global","label":"uesimtun0","valid_life_time":4294967295,"preferred_life_time":4294967295}]}]
+10.46.0.1 dev uesimtun0 src 10.46.0.2 uid 0 
+exec /usr/bin/ping: operation not permitted
+Validation failed (exit 255). Evidence: /home/pchi/DATN/mec-sdn-research/phase2-runtime.E1R9lxo8
+Validation failed (exit 255). Evidence: /home/pchi/DATN/mec-sdn-research/phase2-runtime.E1R9lxo8

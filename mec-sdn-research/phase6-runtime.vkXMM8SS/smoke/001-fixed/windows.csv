@@ -1,0 +1,2 @@
+index,phase,start,end,offered,admitted,succeeded,violations,violation_ratio,goodput_rps,response_mbps,p50_ms,p95_ms,p99_ms,errors
+0,smoke,9663.434642953,9665.434642953,4,4,4,0,0.0,2.0,0.005468,19.776477000050363,21.395890000349027,21.395890000349027,{}

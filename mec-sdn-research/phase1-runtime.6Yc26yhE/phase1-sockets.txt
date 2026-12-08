@@ -1,0 +1,16 @@
+LISTEN 0      5      172.30.45.12:38412 0.0.0.0:*
+LISTEN 0      4096     127.0.0.11:37425 0.0.0.0:*
+LISTEN 0      5      172.30.45.11:7777  0.0.0.0:*
+UNCONN 0      0      172.30.45.13:8805  0.0.0.0:*
+UNCONN 0      0        127.0.0.11:54266 0.0.0.0:*
+UNCONN 0      0      172.30.45.13:2123  0.0.0.0:*
+UNCONN 0      0      172.30.45.13:2152  0.0.0.0:*
+UNCONN 0      0      172.30.45.14:8805  0.0.0.0:*
+UNCONN 0      0        127.0.0.11:54683 0.0.0.0:*
+UNCONN 0      0      172.30.45.14:2152  0.0.0.0:*
+UNCONN 0      0      172.30.45.14:8805  0.0.0.0:*
+UNCONN 0      0        127.0.0.11:54683 0.0.0.0:*
+UNCONN 0      0      172.30.45.14:2152  0.0.0.0:*
+3: ogstun: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 500
+    inet 10.46.0.1/16 scope global ogstun
+       valid_lft forever preferred_lft forever

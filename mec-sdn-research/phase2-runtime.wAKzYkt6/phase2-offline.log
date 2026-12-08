@@ -1,0 +1,13 @@
+test_open5gs_endpoints_match_topology (test_open5gs_config.Open5GSConfigTests.test_open5gs_endpoints_match_topology) ... ok
+test_rejects_duplicate_core_and_ran_addresses (test_open5gs_config.Open5GSConfigTests.test_rejects_duplicate_core_and_ran_addresses) ... ok
+test_rejects_overlapping_pools (test_open5gs_config.Open5GSConfigTests.test_rejects_overlapping_pools) ... ok
+test_action_by_policy (test_policies.BaselineTests.test_action_by_policy) ... ok
+test_disabled_policing_stays_disabled (test_policies.BaselineTests.test_disabled_policing_stays_disabled) ... ok
+test_replica_ceiling (test_policies.BaselineTests.test_replica_ceiling) ... ok
+test_threshold_is_inclusive (test_policies.BaselineTests.test_threshold_is_inclusive) ... ok
+test_render_aligns_ran_core_and_subscriber (test_ueransim_config.UeransimConfigTests.test_render_aligns_ran_core_and_subscriber) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.071s
+
+OK

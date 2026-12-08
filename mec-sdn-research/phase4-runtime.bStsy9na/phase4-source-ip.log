@@ -1,0 +1,2 @@
+10.46.0.3 - - [08/Dec/2026 16:20:36] "GET /work?iterations=75000&payload_bytes=32 HTTP/1.0" 200 -
+10.46.0.3 - - [08/Dec/2026 16:20:47] "GET /work?iterations=75000&payload_bytes=32 HTTP/1.0" 200 -

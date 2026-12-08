@@ -1,0 +1,13 @@
+NAME               IMAGE                                                                                                    COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+mec-core-amf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   amf       About a minute ago   Up 38 seconds                 
+mec-core-ausf-1    mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   ausf      About a minute ago   Up About a minute             
+mec-core-bsf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   bsf       About a minute ago   Up About a minute             
+mec-core-mongo-1   docker.io/library/mongo:7.0.28@sha256:d3d7c7fbbbb18f61baac3f8d13f0834c28a0e000cae444691def321d568abe47   "docker-entrypoint.s…"   mongo     2 minutes ago        Up 2 minutes (healthy)        27017/tcp
+mec-core-nrf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   nrf       About a minute ago   Up About a minute (healthy)   
+mec-core-nssf-1    mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   nssf      About a minute ago   Up About a minute             
+mec-core-pcf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   pcf       About a minute ago   Up About a minute             
+mec-core-scp-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   scp       About a minute ago   Up About a minute             
+mec-core-smf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   smf       About a minute ago   Up 38 seconds                 
+mec-core-udm-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   udm       About a minute ago   Up About a minute             
+mec-core-udr-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/open…"   udr       About a minute ago   Up About a minute             
+mec-core-upf-1     mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca                                                     "/usr/local/bin/mec-…"   upf       About a minute ago   Up About a minute             

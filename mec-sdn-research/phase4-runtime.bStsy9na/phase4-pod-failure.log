@@ -1,0 +1,62 @@
+10.244.0.1 - - [08/Dec/2026 16:11:13] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:16] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:23] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:26] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:33] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:36] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:43] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:46] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:53] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:11:56] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:03] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:06] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:13] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:16] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:23] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:26] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:33] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:36] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:43] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:46] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:53] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:12:56] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:03] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:06] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:13] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:16] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:23] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:26] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:33] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:36] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:43] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:46] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:53] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:13:56] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:14:03] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:14:06] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:14:15] "GET /healthz HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('10.244.0.1', 60434)
+10.244.0.1 - - [08/Dec/2026 16:14:16] "GET /readyz HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/app/src/mec_service/app.py", line 56, in do_GET
+    self.respond(200, {"status": "ok"})
+  File "/app/src/mec_service/app.py", line 104, in respond
+    self.wfile.write(encoded)
+  File "/usr/local/lib/python3.12/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+10.244.0.1 - - [08/Dec/2026 16:14:23] "GET /healthz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:14:26] "GET /readyz HTTP/1.1" 200 -
+10.244.0.1 - - [08/Dec/2026 16:14:33] "GET /healthz HTTP/1.1" 200 -

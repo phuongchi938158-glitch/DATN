@@ -1,0 +1,38 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 353B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 74B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/ubuntu:24.04@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 5.64kB done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends     iproute2 openvswitch-switch python3 util-linux     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/4] COPY probe.py /usr/local/share/mec-n6/probe.py
+#7 CACHED
+
+#8 [4/4] COPY link.sh /usr/local/share/mec-n6/link.sh
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers 0.0s done
+#9 writing image sha256:7971f3e554eb8591592d5849d31e9cd709f74c0fa1ab1b16b9f16b2865f320c9 done
+#9 naming to docker.io/library/mec-n6-tools:ubuntu24.04 done
+#9 DONE 0.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 2)

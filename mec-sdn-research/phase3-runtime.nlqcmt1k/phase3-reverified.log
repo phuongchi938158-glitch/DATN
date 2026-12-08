@@ -1,0 +1,56 @@
+[{"dst":"10.47.0.2","dev":"uesimtun0","prefsrc":"10.46.0.3","flags":[],"uid":0,"cache":[]}]
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 15:54:50 GMT
+Content-Type: application/json
+Content-Length: 42
+
+{"probe": "mec-n6", "source": "10.46.0.3"}
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x30, duration=195.218s, table=0, n_packets=1, n_bytes=42, priority=200,arp,in_port=1 actions=output:2
+ cookie=0x31, duration=195.188s, table=0, n_packets=1, n_bytes=42, priority=200,arp,in_port=2 actions=output:1
+ cookie=0x32, duration=195.159s, table=0, n_packets=0, n_bytes=0, priority=200,icmp,in_port=1,nw_src=10.46.0.0/16,nw_dst=10.47.0.2 actions=output:2
+ cookie=0x33, duration=195.126s, table=0, n_packets=0, n_bytes=0, priority=200,icmp,in_port=2,nw_src=10.47.0.2,nw_dst=10.46.0.0/16 actions=output:1
+ cookie=0x34, duration=195.095s, table=0, n_packets=6, n_bytes=440, priority=200,tcp,in_port=1,nw_src=10.46.0.0/16,nw_dst=10.47.0.2,tp_dst=30080 actions=output:2
+ cookie=0x35, duration=195.058s, table=0, n_packets=6, n_bytes=590, priority=200,tcp,in_port=2,nw_src=10.47.0.2,nw_dst=10.46.0.0/16,tp_src=30080 actions=output:1
+Negative control: timeout (124), drop packets=4
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.3
+Date: Tue, 08 Dec 2026 15:55:02 GMT
+Content-Type: application/json
+Content-Length: 42
+
+{"probe": "mec-n6", "source": "10.46.0.3"}
+OFPT_FEATURES_REPLY (OF1.3) (xid=0x2): dpid:0000b6fa191db747
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS GROUP_STATS QUEUE_STATS
+OFPST_PORT_DESC reply (OF1.3) (xid=0x3):
+ 1(mec-n6-upf): addr:ee:24:78:dc:62:86
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 2(mec-n6-edge): addr:7a:b9:ca:54:19:d9
+     config:     0
+     state:      LIVE
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ LOCAL(mec-n6-br): addr:b6:fa:19:1d:b7:47
+     config:     PORT_DOWN
+     state:      LINK_DOWN
+     speed: 0 Mbps now, 0 Mbps max
+OFPT_GET_CONFIG_REPLY (OF1.3) (xid=0x5): frags=normal miss_send_len=0
+OFPST_PORT reply (OF1.3) (xid=0x2): 3 ports
+  port LOCAL: rx pkts=0, bytes=0, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=0, bytes=0, drop=0, errs=0, coll=0
+           duration=207.735s
+  port  1: rx pkts=28, bytes=2084, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=34, bytes=4204, drop=0, errs=0, coll=0
+           duration=207.526s
+  port  2: rx pkts=24, bytes=2088, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=34, bytes=3904, drop=0, errs=0, coll=0
+           duration=207.371s
+mecn6u0@if87     UP             10.47.0.1/30 fe80::a8f8:d1ff:fe90:2008/64 
+mecn6e0@if89     UP             10.47.0.2/30 fe80::90d5:a2ff:feab:f432/64 
+10.46.0.0/16 via 10.47.0.1 dev mecn6e0 
+UE-to-N6 OpenFlow traversal verified

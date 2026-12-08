@@ -1,0 +1,8 @@
+NAME                       READY   STATUS    RESTARTS   AGE     IP           NODE                    NOMINATED NODE   READINESS GATES
+pod/mec-54fd6d7cff-mm29s   1/1     Running   0          3m23s   10.244.0.5   mec-k8s-control-plane   <none>           <none>
+
+NAME          TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+service/mec   NodePort   10.96.157.245   <none>        8080:30080/TCP   3m26s   app=mec
+
+NAME                                       ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+endpointslice.discovery.k8s.io/mec-mkzxz   IPv4          8080    10.244.0.5   3m27s

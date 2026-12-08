@@ -1,0 +1,13 @@
+nssf:
+  sbi:
+    server:
+    - address: 172.30.45.18
+      port: 7777
+    client:
+      scp:
+      - uri: http://172.30.45.11:7777
+      nsi:
+      - uri: http://172.30.45.10:7777
+        s_nssai:
+          sst: 1
+          sd: '000001'

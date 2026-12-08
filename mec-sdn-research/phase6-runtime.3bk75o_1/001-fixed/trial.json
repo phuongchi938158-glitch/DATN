@@ -1,0 +1,83 @@
+{
+  "actions_changed": 0,
+  "after": {
+    "deployment": {
+      "available": 1,
+      "desired": 1,
+      "generation_observed": true,
+      "ready": 1,
+      "ready_endpoints": 1,
+      "terminating_pods": 0,
+      "updated": 1
+    },
+    "policing": {
+      "burst_kbit": 0,
+      "rate_kbps": 0
+    }
+  },
+  "baseline_policer_drops": null,
+  "baseline_return_port_rx_mbps": null,
+  "baseline_sample_intervals": 0,
+  "baseline_throttled_period_ratio": null,
+  "before": {
+    "deployment": {
+      "available": 1,
+      "desired": 1,
+      "generation_observed": true,
+      "ready": 1,
+      "ready_endpoints": 1,
+      "terminating_pods": 0,
+      "updated": 1
+    },
+    "policing": {
+      "burst_kbit": 0,
+      "rate_kbps": 0
+    }
+  },
+  "expected_bottleneck": "dynamic",
+  "initial_profile_supported": null,
+  "load_worker_image_id": "sha256:cc95d3746b2bb3a188c79ee0ae848e9462d90822181f41f402ff140e51f39081",
+  "offered": 4,
+  "parameters": {
+    "cooldown_seconds": 1,
+    "drain_seconds": 2,
+    "expected_bottleneck": "dynamic",
+    "initial_policing": {
+      "burst_kbit": 0,
+      "rate_kbps": 0
+    },
+    "initial_replicas": 1,
+    "late_ms": 50,
+    "latency_ms": 500,
+    "max_inflight": 64,
+    "name": "smoke",
+    "relax_rate_kbps": 10000,
+    "window_timeout": 2,
+    "windows": [
+      {
+        "iterations": 0,
+        "offered_rps": 2,
+        "payload_bytes": 32,
+        "phase": "smoke",
+        "seconds": 2
+      }
+    ]
+  },
+  "policy": "fixed",
+  "ready_cpu_limit_millicore_seconds_sampled": null,
+  "ready_memory_limit_mib_seconds_sampled": null,
+  "ready_replica_seconds_sampled": 0,
+  "recovery_seconds": null,
+  "resource_coverage_seconds": 0,
+  "scenario": "smoke",
+  "settings": {
+    "allowed_violation_ratio": 0.05,
+    "high_rate_kbps": 10000,
+    "max_replicas": 3
+  },
+  "status": "complete",
+  "telemetry_errors": 0,
+  "telemetry_samples": 4,
+  "violation_ratio": 0.0,
+  "violations": 0
+}

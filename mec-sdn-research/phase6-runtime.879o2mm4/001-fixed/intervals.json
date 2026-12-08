@@ -1,0 +1,62 @@
+[
+  {
+    "cpu": {
+      "2dc90047-66bc-45c4-ae7c-e351e2d476c9/containerd://57999e3b0fbb1c616bfbce19c964aac1e6a70b3ed97033d333ccb24fba3b470f": {
+        "nr_periods": 7,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "usage_usec": 73190
+      }
+    },
+    "end": 9471.218935289,
+    "policer": null,
+    "ready_replicas": 1,
+    "start": 9468.942676091,
+    "traffic": {
+      "rx_bytes": 2040,
+      "rx_packets": 15,
+      "tx_bytes": 1278,
+      "tx_packets": 15
+    }
+  },
+  {
+    "cpu": {
+      "2dc90047-66bc-45c4-ae7c-e351e2d476c9/containerd://57999e3b0fbb1c616bfbce19c964aac1e6a70b3ed97033d333ccb24fba3b470f": {
+        "nr_periods": 7,
+        "nr_throttled": 2,
+        "throttled_usec": 152727,
+        "usage_usec": 141253
+      }
+    },
+    "end": 9473.444907877,
+    "policer": null,
+    "ready_replicas": 1,
+    "start": 9471.218935289,
+    "traffic": {
+      "rx_bytes": 680,
+      "rx_packets": 5,
+      "tx_bytes": 426,
+      "tx_packets": 5
+    }
+  },
+  {
+    "cpu": {
+      "2dc90047-66bc-45c4-ae7c-e351e2d476c9/containerd://57999e3b0fbb1c616bfbce19c964aac1e6a70b3ed97033d333ccb24fba3b470f": {
+        "nr_periods": 5,
+        "nr_throttled": 1,
+        "throttled_usec": 36051,
+        "usage_usec": 174964
+      }
+    },
+    "end": 9474.658719659,
+    "policer": null,
+    "ready_replicas": 1,
+    "start": 9473.444907877,
+    "traffic": {
+      "rx_bytes": 42,
+      "rx_packets": 1,
+      "tx_bytes": 42,
+      "tx_packets": 1
+    }
+  }
+]

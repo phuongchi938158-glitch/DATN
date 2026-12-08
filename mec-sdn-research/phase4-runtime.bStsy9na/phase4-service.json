@@ -1,0 +1,43 @@
+{
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"name\":\"mec\",\"namespace\":\"mec\"},\"spec\":{\"externalTrafficPolicy\":\"Local\",\"ports\":[{\"name\":\"http\",\"nodePort\":30080,\"port\":8080,\"targetPort\":\"http\"}],\"selector\":{\"app\":\"mec\"},\"type\":\"NodePort\"}}\n"
+        },
+        "creationTimestamp": "2026-12-08T16:11:03Z",
+        "name": "mec",
+        "namespace": "mec",
+        "resourceVersion": "989",
+        "uid": "8fd0b9c0-1f2b-4be1-a4c3-fe86a0918436"
+    },
+    "spec": {
+        "clusterIP": "10.96.157.245",
+        "clusterIPs": [
+            "10.96.157.245"
+        ],
+        "externalTrafficPolicy": "Local",
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+            "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+            {
+                "name": "http",
+                "nodePort": 30080,
+                "port": 8080,
+                "protocol": "TCP",
+                "targetPort": "http"
+            }
+        ],
+        "selector": {
+            "app": "mec"
+        },
+        "sessionAffinity": "None",
+        "type": "NodePort"
+    },
+    "status": {
+        "loadBalancer": {}
+    }
+}

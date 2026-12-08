@@ -1,0 +1,42 @@
+ Image mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.20kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.02kB 0.0s done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 2)
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 74B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/ubuntu:24.04@sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 39B done
+#6 DONE 0.0s
+
+#7 [2/4] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends     bison build-essential ca-certificates cmake curl flex git iproute2 libbson-dev     libcurl4-gnutls-dev libgcrypt20-dev libgnutls28-dev libidn-dev libmicrohttpd-dev     libmongoc-dev libnghttp2-dev libsctp-dev libssl-dev libtalloc-dev libtins-dev     libyaml-dev meson netbase ninja-build pkg-config python3-setuptools python3-wheel     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/4] RUN set -eux;     curl -fL --retry 3 "https://codeload.github.com/open5gs/open5gs/tar.gz/d9d3abdd480be96fac3bc8a997e83446648763ca" -o /tmp/source.tar.gz;     echo "001fa15686333301e442ae15cc64d9cd3b7c9b0125c796214968e75c1fdf1a85  /tmp/source.tar.gz" | sha256sum -c -;     mkdir /tmp/open5gs;     tar -xzf /tmp/source.tar.gz --strip-components=1 -C /tmp/open5gs;     cd /tmp/open5gs;     sed -i "s/^revision = .*/revision = 00dfea7b542646774eba7681910554ae8300d1d9/" subprojects/freeDiameter.wrap;     sed -i "s/^revision = .*/revision = bf22438172d269e6db70e27246dffd8e1f0b96e3/" subprojects/libtins.wrap;     sed -i "s/^revision = .*/revision = a58ba25bf87a9b1b7c6be4e6f4c62047d620f402/" subprojects/prometheus-client-c.wrap;     sed -i "s/^revision = .*/revision = 07f871bda23943c43c9e74cc54f25130459de830/" subprojects/usrsctp.wrap;     meson setup build --prefix=/usr/local --libdir=lib --buildtype=release;     ninja -C build -j2;     ninja -C build install;     install -D -m 0644 LICENSE /usr/local/share/doc/open5gs/LICENSE;     ldconfig;     for nf in nrf scp amf smf upf ausf udm udr nssf pcf bsf; do         "/usr/local/bin/open5gs-${nf}d" -v;     done;     curl --version | grep -w HTTP2;     cd /;     rm -rf /tmp/open5gs /tmp/source.tar.gz
+#8 CACHED
+
+#9 [4/4] COPY --chmod=755 upf-entrypoint.sh /usr/local/bin/mec-upf
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 writing image sha256:752268f147caf0563d0246d4cde59c9f03bd046f99768b4285a921cedc43a104 done
+#10 naming to docker.io/library/mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca done
+#10 DONE 0.0s
+
+#11 resolving provenance for metadata file
+#11 DONE 0.0s
+ Image mec-open5gs:d9d3abdd480be96fac3bc8a997e83446648763ca Built 

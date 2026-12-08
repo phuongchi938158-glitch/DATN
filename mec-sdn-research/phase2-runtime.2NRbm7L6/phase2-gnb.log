@@ -1,0 +1,14 @@
+gnb-1  | 2026-12-08T15:28:18.154091305Z UERANSIM v3.2.7
+gnb-1  | 2026-12-08T15:28:18.156565314Z [2026-12-08 15:28:18.156] [sctp] [info] Trying to establish SCTP connection... (172.30.45.12:38412)
+gnb-1  | 2026-12-08T15:28:18.185724056Z [2026-12-08 15:28:18.185] [sctp] [info] SCTP connection established (172.30.45.12:38412)
+gnb-1  | 2026-12-08T15:28:18.186152789Z [2026-12-08 15:28:18.185] [sctp] [debug] SCTP association setup ascId[13]
+gnb-1  | 2026-12-08T15:28:18.186228999Z [2026-12-08 15:28:18.185] [ngap] [debug] Sending NG Setup Request
+gnb-1  | 2026-12-08T15:28:18.226594013Z [2026-12-08 15:28:18.226] [ngap] [debug] NG Setup Response received
+gnb-1  | 2026-12-08T15:28:18.226726137Z [2026-12-08 15:28:18.226] [ngap] [info] NG Setup procedure is successful
+gnb-1  | 2026-12-08T15:28:18.663200271Z [2026-12-08 15:28:18.662] [rrc] [debug] UE[1] new signal detected
+gnb-1  | 2026-12-08T15:28:20.868158962Z [2026-12-08 15:28:20.867] [rrc] [debug] UE[2] new signal detected
+gnb-1  | 2026-12-08T15:28:20.870745222Z [2026-12-08 15:28:20.870] [rrc] [info] RRC Setup for UE[2]
+gnb-1  | 2026-12-08T15:28:20.872510350Z [2026-12-08 15:28:20.872] [ngap] [debug] Initial NAS message received from UE[2]
+gnb-1  | 2026-12-08T15:28:21.045899186Z [2026-12-08 15:28:21.045] [ngap] [debug] Initial Context Setup Request received
+gnb-1  | 2026-12-08T15:28:21.343450786Z [2026-12-08 15:28:21.342] [ngap] [info] PDU session resource(s) setup for UE[2] count[1]
+gnb-1  | 2026-12-08T15:28:21.358131975Z [2026-12-08 15:28:21.357] [rls] [debug] UE[1] signal lost
