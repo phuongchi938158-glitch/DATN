@@ -1,4 +1,4 @@
-# Pilot settings for calibration on this host.
+# Issue 04 pilot. The 70-second high phase allows recovery checks after scale-up.
 scenario: s4_dynamic
 initial_replicas: 1
 window_seconds: 5
@@ -11,16 +11,16 @@ expected_bottleneck: dynamic
 phases:
 - name: low
   windows: 3
-  offered_rps: 6
-  pbkdf2_iterations: 75000
+  offered_rps: 4
+  pbkdf2_iterations: 12000
   response_payload_bytes: 0
 - name: high
-  windows: 6
-  offered_rps: 24
-  pbkdf2_iterations: 75000
+  windows: 14
+  offered_rps: 14
+  pbkdf2_iterations: 12000
   response_payload_bytes: 0
 - name: return_to_low
   windows: 3
-  offered_rps: 6
-  pbkdf2_iterations: 75000
+  offered_rps: 4
+  pbkdf2_iterations: 12000
   response_payload_bytes: 0

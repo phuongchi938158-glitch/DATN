@@ -1,0 +1,14 @@
+subject=O = kubeadm:cluster-admins, CN = kube-apiserver-kubelet-client
+[{"apiGroups":[""],"resources":["nodes"],"verbs":["get","list","watch"]},{"apiGroups":[""],"resources":["nodes"],"verbs":["proxy"]},{"apiGroups":[""],"resources":["nodes/log","nodes/metrics","nodes/proxy","nodes/stats"],"verbs":["*"]}]
+clusterrolebinding.rbac.authorization.k8s.io/mec-kube-apiserver-kubelet-access created
+usage_usec 19743434
+user_usec 13776779
+system_usec 5966655
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 7149
+nr_throttled 68
+throttled_usec 2789042
+nr_bursts 0
+burst_usec 0
+no

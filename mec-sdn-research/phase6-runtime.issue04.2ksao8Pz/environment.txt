@@ -1,0 +1,12 @@
+2026-12-09T01:51:58+07:00
+Linux 7.0.0-44-generic x86_64
+12
+               total        used        free      shared  buff/cache   available
+Mem:           7.5Gi       5.7Gi       912Mi       532Mi       1.9Gi       1.8Gi
+Swap:          4.0Gi       3.5Gi       520Mi
+tc utility, iproute2-6.1.0, libbpf 1.3.0
+Docker 29.10.0
+Kubernetes v1.32.2
+["mec-benchmark:local"] sha256:cc95d3746b2bb3a188c79ee0ae848e9462d90822181f41f402ff140e51f39081
+["mec-n6-tools:ubuntu24.04"] sha256:7971f3e554eb8591592d5849d31e9cd709f74c0fa1ab1b16b9f16b2865f320c9
+sha256:cc95d3746b2bb3a188c79ee0ae848e9462d90822181f41f402ff140e51f39081

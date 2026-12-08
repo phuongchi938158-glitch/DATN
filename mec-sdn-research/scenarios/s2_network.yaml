@@ -1,4 +1,4 @@
-# Pilot settings for calibration on this host.
+# Issue 04 pilot. Compare 4000 with 20000 kbps under the same 64 KiB response workload.
 scenario: s2_network
 initial_replicas: 1
 window_seconds: 5

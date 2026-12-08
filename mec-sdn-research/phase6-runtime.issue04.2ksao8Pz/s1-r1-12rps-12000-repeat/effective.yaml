@@ -1,0 +1,15 @@
+scenario: s1_compute
+initial_replicas: 1
+window_seconds: 5
+latency_limit_ms: 500
+high_rate_kbps: 20000
+cooldown_seconds: 5
+initial_rate_kbps: 0
+initial_burst_kbit: 0
+expected_bottleneck: compute
+phases:
+- name: steady
+  windows: 6
+  offered_rps: 12
+  pbkdf2_iterations: 12000
+  response_payload_bytes: 0

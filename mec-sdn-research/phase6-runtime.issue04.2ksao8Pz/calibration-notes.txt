@@ -1,0 +1,5 @@
+S1 initial: 24 RPS overloads both replica counts; test 4 RPS with PBKDF2 fixed at 75000; 5 RPS reserved if one replica stays within threshold.
+At 4 RPS and 75000 iterations, two replicas still reach only 6–11 of 20 requests per window within SLO. The next candidate holds the original 24 RPS and uses 12000 iterations.
+At 24 RPS and 12000 iterations, two replicas delivered 81–101 of 120 within SLO. If 9000 at 24 RPS also overloads two replicas, lower the arrival rate while holding 12000 iterations; a heavier 15000-iteration run at 24 RPS is omitted.
+Adaptive wrapper hit a shell parsing error when an active script file was replaced. Runner finished and restored, then an independent preflight matched before. At 12000 iterations the 24 RPS pair still overloads both replica counts, so the next test holds iterations and lowers RPS.
+S4 uses 14 RPS in high and 4 RPS outside high with 12000 rounds; S1 at 12 RPS had intermittent rather than consistent single-replica violations, so S4 uses a stronger sustained step and a 70 s high phase.

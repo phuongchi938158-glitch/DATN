@@ -1,0 +1,1 @@
+python3 -m mec_orchestrator.experiments.cli run --scenario /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue04.2ksao8Pz/s4-compute-calibration/effective.yaml --policy compute --allowed-violation-ratio 0.05 --repeats 1 --seed 6 --output /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue04.2ksao8Pz/s4-compute-calibration/run --execute

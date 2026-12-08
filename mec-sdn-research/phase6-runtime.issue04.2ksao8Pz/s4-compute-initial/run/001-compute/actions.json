@@ -1,0 +1,108 @@
+[
+  {
+    "changed": true,
+    "converged": 16184.47753856,
+    "observed": {
+      "deployment": {
+        "available": 2,
+        "desired": 2,
+        "generation_observed": true,
+        "ready": 2,
+        "ready_endpoints": 2,
+        "terminating_pods": 0,
+        "updated": 2
+      },
+      "policing": {
+        "burst_kbit": 0,
+        "rate_kbps": 0
+      }
+    },
+    "phase": "low",
+    "plan": {
+      "action": {
+        "rate_kbps": null,
+        "reason": "Increase replicas",
+        "replicas": 2
+      },
+      "before": {
+        "deployment": {
+          "available": 1,
+          "desired": 1,
+          "generation_observed": true,
+          "ready": 1,
+          "ready_endpoints": 1,
+          "terminating_pods": 0,
+          "updated": 1
+        },
+        "policing": {
+          "burst_kbit": 0,
+          "rate_kbps": 0
+        }
+      },
+      "observation": {
+        "rate_kbps": 0,
+        "replicas": 1,
+        "violation_ratio": 0.8333333333333334
+      },
+      "policy": "compute"
+    },
+    "started": 16168.096720921,
+    "status": "converged",
+    "window": 1,
+    "window_end": 16166.524465927,
+    "window_start": 16161.524465927
+  },
+  {
+    "changed": true,
+    "converged": 16212.941345409,
+    "observed": {
+      "deployment": {
+        "available": 3,
+        "desired": 3,
+        "generation_observed": true,
+        "ready": 3,
+        "ready_endpoints": 3,
+        "terminating_pods": 0,
+        "updated": 3
+      },
+      "policing": {
+        "burst_kbit": 0,
+        "rate_kbps": 0
+      }
+    },
+    "phase": "high",
+    "plan": {
+      "action": {
+        "rate_kbps": null,
+        "reason": "Increase replicas",
+        "replicas": 3
+      },
+      "before": {
+        "deployment": {
+          "available": 2,
+          "desired": 2,
+          "generation_observed": true,
+          "ready": 2,
+          "ready_endpoints": 2,
+          "terminating_pods": 0,
+          "updated": 2
+        },
+        "policing": {
+          "burst_kbit": 0,
+          "rate_kbps": 0
+        }
+      },
+      "observation": {
+        "rate_kbps": 0,
+        "replicas": 2,
+        "violation_ratio": 0.8916666666666667
+      },
+      "policy": "compute"
+    },
+    "started": 16193.615209617,
+    "status": "converged",
+    "window": 6,
+    "window_end": 16191.524465927,
+    "window_start": 16186.524465927
+  }
+]

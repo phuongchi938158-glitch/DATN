@@ -1,0 +1,20 @@
+{
+  "snapshot": {
+    "deployment": {
+      "desired": 1,
+      "ready": 1,
+      "available": 1,
+      "updated": 1,
+      "ready_endpoints": 1,
+      "terminating_pods": 0,
+      "generation_observed": true
+    },
+    "policing": {
+      "rate_kbps": 0,
+      "burst_kbit": 0
+    }
+  },
+  "tc_port": "mec-n6-edge",
+  "police_actions": [],
+  "ue_ready_http": 200
+}

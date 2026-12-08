@@ -1,0 +1,15 @@
+scenario: s3_combined
+initial_replicas: 2
+window_seconds: 5
+latency_limit_ms: 500
+high_rate_kbps: 20001
+cooldown_seconds: 5
+initial_rate_kbps: 20000
+initial_burst_kbit: 400
+expected_bottleneck: combined
+phases:
+- name: steady
+  windows: 6
+  offered_rps: 24
+  pbkdf2_iterations: 75000
+  response_payload_bytes: 65536

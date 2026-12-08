@@ -1,0 +1,4 @@
+s1_compute: 6 windows, 30s
+s2_network: 6 windows, 30s
+s3_combined: 6 windows, 30s
+s4_dynamic: 20 windows, 100s

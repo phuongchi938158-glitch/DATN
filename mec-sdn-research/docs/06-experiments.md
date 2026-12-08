@@ -11,7 +11,7 @@ MEC đã hội tụ cùng `/readyz` trả 200 từ UE. Worker mở kết nối t
 open-loop, giới hạn số request đang bay và ghi cả request bị từ chối ở
 client. Thu thập dữ liệu và áp policy diễn ra đồng thời với lịch phát tải.
 
-| Profile | Tải pilot |
+| Profile | Tải khởi điểm trước hiệu chuẩn |
 |---|---|
 | S1 compute | 24 RPS, 75.000 vòng PBKDF2, SLO 500 ms, 1 Pod 500m, policing tắt. |
 | S2 network | 24 RPS, payload 64 KiB, 0 vòng PBKDF2, policing chiều phản hồi 4 Mbit/s. |
@@ -21,6 +21,8 @@ client. Thu thập dữ liệu và áp policy diễn ra đồng thời với l�
 Các giá trị S2/S3/S4 là điểm bắt đầu hiệu chỉnh. S1 giữ cấu hình workload đã
 ghi trong tài liệu dự án. Bằng chứng bottleneck được xác định từ telemetry
 của từng lần chạy trên host này.
+
+Xem bộ thông số bàn giao và các đối chứng đã chạy trước khi dùng YAML hiện tại cho benchmark. [Hiệu chuẩn Issue 04](10-issue04-calibration.md)
 
 ## Kiểm tra cấu hình và smoke test
 

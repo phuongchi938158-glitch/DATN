@@ -1,0 +1,168 @@
+[
+  {
+    "trial": "s1-scale",
+    "source": "d2fac3cbd07266833fecb59286922b3ec6168775",
+    "policy": "compute",
+    "load_seconds": 70.0,
+    "offered": 840,
+    "restored": true,
+    "ue_ready_http": 200,
+    "scale": [
+      {
+        "trigger_window": 1,
+        "trigger_s": 11.6465887810009,
+        "converged_s": 29.99050099300075,
+        "replicas_ready": 2,
+        "policing": {
+          "burst_kbit": 0,
+          "rate_kbps": 0
+        },
+        "full_windows": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "full_window_pairs": [
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      }
+    ],
+    "passes": true
+  },
+  {
+    "trial": "s3-scale",
+    "source": "d2fac3cbd07266833fecb59286922b3ec6168775",
+    "policy": "compute",
+    "load_seconds": 70.0,
+    "offered": 1680,
+    "restored": true,
+    "ue_ready_http": 200,
+    "scale": [
+      {
+        "trigger_window": 1,
+        "trigger_s": 12.914942759998667,
+        "converged_s": 30.63860843599832,
+        "replicas_ready": 2,
+        "policing": {
+          "burst_kbit": 400,
+          "rate_kbps": 4000
+        },
+        "full_windows": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "full_window_pairs": [
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      }
+    ],
+    "passes": true
+  },
+  {
+    "trial": "s3-joint-scale",
+    "source": "d2fac3cbd07266833fecb59286922b3ec6168775",
+    "policy": "joint",
+    "load_seconds": 70.0,
+    "offered": 1680,
+    "restored": true,
+    "ue_ready_http": 200,
+    "scale": [
+      {
+        "trigger_window": 1,
+        "trigger_s": 21.096414710998943,
+        "converged_s": 41.37171392200253,
+        "replicas_ready": 2,
+        "policing": {
+          "burst_kbit": 400,
+          "rate_kbps": 20000
+        },
+        "full_windows": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "full_window_pairs": [
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      }
+    ],
+    "passes": true
+  }
+]

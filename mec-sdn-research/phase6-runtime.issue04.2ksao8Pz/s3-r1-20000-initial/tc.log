@@ -1,0 +1,247 @@
+2026-12-09T01:59:43+07:00
+2026-12-09T01:59:45+07:00
+2026-12-09T01:59:47+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 0)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 0 sec used 0 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T01:59:50+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 0)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 2 sec used 2 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T01:59:52+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 0)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 4 sec used 4 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T01:59:54+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 0)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 6 sec used 6 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T01:59:56+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 0)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 8 sec used 8 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T01:59:58+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 6)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 10 sec used 0 sec firstused 0 sec
+	Action statistics:
+	Sent 480 bytes 6 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:00+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 10)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 12 sec used 0 sec firstused 2 sec
+	Action statistics:
+	Sent 704 bytes 10 pkt (dropped 0, overlimits 0 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:02+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 395)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 14 sec firstused 4 sec
+	Action statistics:
+	Sent 610970 bytes 666 pkt (dropped 17, overlimits 17 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:04+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 668)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 16 sec firstused 6 sec
+	Action statistics:
+	Sent 784880 bytes 1016 pkt (dropped 18, overlimits 18 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:06+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 931)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 18 sec used 0 sec firstused 8 sec
+	Action statistics:
+	Sent 947348 bytes 1354 pkt (dropped 18, overlimits 18 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:08+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 1356)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 20 sec firstused 10 sec
+	Action statistics:
+	Sent 1538906 bytes 2054 pkt (dropped 28, overlimits 28 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:10+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 1648)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 22 sec firstused 12 sec
+	Action statistics:
+	Sent 1790397 bytes 2460 pkt (dropped 30, overlimits 30 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:12+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 1967)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 24 sec firstused 14 sec
+	Action statistics:
+	Sent 2119253 bytes 2933 pkt (dropped 33, overlimits 33 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:14+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 2347)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 26 sec used 0 sec firstused 16 sec
+	Action statistics:
+	Sent 2839327 bytes 3678 pkt (dropped 43, overlimits 43 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:16+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 2636)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 28 sec used 0 sec firstused 19 sec
+	Action statistics:
+	Sent 3142846 bytes 4107 pkt (dropped 45, overlimits 45 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:18+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 2913)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 30 sec used 0 sec firstused 21 sec
+	Action statistics:
+	Sent 3321582 bytes 4470 pkt (dropped 45, overlimits 45 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:20+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 3293)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 32 sec firstused 23 sec
+	Action statistics:
+	Sent 3880711 bytes 5111 pkt (dropped 52, overlimits 52 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:22+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 3587)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 34 sec used 0 sec firstused 25 sec
+	Action statistics:
+	Sent 4207565 bytes 5560 pkt (dropped 57, overlimits 57 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:24+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 3861)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 36 sec used 0 sec firstused 27 sec
+	Action statistics:
+	Sent 4381415 bytes 5909 pkt (dropped 58, overlimits 58 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:26+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 4156)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 38 sec firstused 29 sec
+	Action statistics:
+	Sent 4608112 bytes 6298 pkt (dropped 63, overlimits 63 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:28+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 4536)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 40 sec firstused 31 sec
+	Action statistics:
+	Sent 5087174 bytes 6892 pkt (dropped 78, overlimits 78 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:30+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 4795)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 42 sec used 0 sec firstused 33 sec
+	Action statistics:
+	Sent 5393335 bytes 7290 pkt (dropped 81, overlimits 81 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:32+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 4795)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 44 sec used 2 sec firstused 35 sec
+	Action statistics:
+	Sent 5393335 bytes 7290 pkt (dropped 81, overlimits 81 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:34+07:00
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 4795)
+	action order 1:  police 0x1 rate 20Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 46 sec used 4 sec firstused 37 sec
+	Action statistics:
+	Sent 5393335 bytes 7290 pkt (dropped 81, overlimits 81 requeues 0)
+	backlog 0b 0p requeues 0
+
+2026-12-09T02:00:36+07:00
+2026-12-09T02:00:38+07:00
+2026-12-09T02:00:40+07:00
+2026-12-09T02:00:42+07:00
+2026-12-09T02:00:44+07:00

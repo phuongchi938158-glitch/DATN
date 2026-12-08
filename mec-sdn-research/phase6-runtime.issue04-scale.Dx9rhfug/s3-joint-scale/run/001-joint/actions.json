@@ -1,0 +1,55 @@
+[
+  {
+    "changed": true,
+    "converged": 20190.625955947,
+    "observed": {
+      "deployment": {
+        "available": 2,
+        "desired": 2,
+        "generation_observed": true,
+        "ready": 2,
+        "ready_endpoints": 2,
+        "terminating_pods": 0,
+        "updated": 2
+      },
+      "policing": {
+        "burst_kbit": 400,
+        "rate_kbps": 20000
+      }
+    },
+    "phase": "steady",
+    "plan": {
+      "action": {
+        "rate_kbps": 20000,
+        "reason": "Increase replicas. Relax active policing",
+        "replicas": 2
+      },
+      "before": {
+        "deployment": {
+          "available": 1,
+          "desired": 1,
+          "generation_observed": true,
+          "ready": 1,
+          "ready_endpoints": 1,
+          "terminating_pods": 0,
+          "updated": 1
+        },
+        "policing": {
+          "burst_kbit": 400,
+          "rate_kbps": 4000
+        }
+      },
+      "observation": {
+        "rate_kbps": 4000,
+        "replicas": 1,
+        "violation_ratio": 0.9916666666666667
+      },
+      "policy": "joint"
+    },
+    "started": 20170.350656736,
+    "status": "converged",
+    "window": 1,
+    "window_end": 20159.254242025,
+    "window_start": 20154.254242025
+  }
+]
