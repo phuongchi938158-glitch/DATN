@@ -1,0 +1,70 @@
+{
+  "low_before": {
+    "offered": 179,
+    "success": 52,
+    "timeouts": 3,
+    "errors": {
+      "http_status": 124
+    },
+    "seconds": 7.450515923999774,
+    "drop_delta": 891,
+    "response_mbps": 3.6766205561365135,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 52
+    }
+  },
+  "apply_transition": {
+    "offered": 104,
+    "success": 65,
+    "timeouts": 0,
+    "errors": {
+      "http_status": 39
+    },
+    "seconds": 4.314544808999926,
+    "drop_delta": null,
+    "response_mbps": 7.9361567710631205,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 65
+    }
+  },
+  "target": {
+    "offered": 192,
+    "success": 192,
+    "timeouts": 0,
+    "errors": {},
+    "seconds": 8.015961047000019,
+    "drop_delta": 140,
+    "response_mbps": 12.617627182439046,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 192
+    }
+  },
+  "restore_transition": {
+    "offered": 96,
+    "success": 66,
+    "timeouts": 2,
+    "errors": {
+      "http_status": 28
+    },
+    "seconds": 3.9717551419998927,
+    "drop_delta": null,
+    "response_mbps": 8.753717879620721,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 66
+    }
+  },
+  "low_after": {
+    "offered": 149,
+    "success": 37,
+    "timeouts": 1,
+    "errors": {
+      "http_status": 111
+    },
+    "seconds": 6.247223078000388,
+    "drop_delta": 730,
+    "response_mbps": 3.119942373858478,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 37
+    }
+  }
+}

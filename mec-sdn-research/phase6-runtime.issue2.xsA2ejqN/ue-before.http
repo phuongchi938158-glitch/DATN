@@ -1,0 +1,7 @@
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.12.12
+Date: Tue, 08 Dec 2026 18:25:37 GMT
+Content-Type: application/json
+Content-Length: 15
+
+{"status":"ok"}

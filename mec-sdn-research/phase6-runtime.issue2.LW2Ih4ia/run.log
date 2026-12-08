@@ -1,0 +1,11 @@
+original_snapshot {'state': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 0, 'burst_kbit': 0}}}
+original_tc {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 0, 'burst_kbit': 0}, 'observed': {'mono': 13780.573113743, 'ifindex': 100, 'action_index': None, 'drops': None, 'matches': True}, 'rate_bytes_per_second': None, 'burst_bytes': None}
+send_0_to_4000 {'expected': {'rate_kbps': 0, 'burst_kbit': 0}, 'desired': {'rate_kbps': 4000, 'burst_kbit': 400}}
+ack_4000 {}
+trial_snapshot {'state': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 4000, 'burst_kbit': 400}}}
+ready_low {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 4000, 'burst_kbit': 400}, 'observed': {'mono': 13787.939622004, 'ifindex': 100, 'action_index': 1, 'drops': 0, 'matches': False}, 'rate_bytes_per_second': None, 'burst_bytes': None}
+failure {'detail': "RuntimeError('ready_low: tc on mec-n6-edge did not match Policing(rate_kbps=4000, burst_kbit=400)')"}
+send_4000_to_0 {'expected': {'rate_kbps': 4000, 'burst_kbit': 400}, 'desired': {'rate_kbps': 0, 'burst_kbit': 0}}
+ack_0 {}
+lab_restored {'state': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 0, 'burst_kbit': 0}}}
+cleanup_tc {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 0, 'burst_kbit': 0}, 'observed': {'mono': 13791.49697914, 'ifindex': 100, 'action_index': None, 'drops': None, 'matches': True}, 'rate_bytes_per_second': None, 'burst_bytes': None}

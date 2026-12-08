@@ -21,21 +21,20 @@ Nếu chưa có client trên PATH, tải bản Linux amd64 vào `third_party/bin
 [kind v0.27.0](https://github.com/kubernetes-sigs/kind/releases/tag/v0.27.0)
 và [hướng dẫn cài kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/).
 
-Chạy từ gốc dự án. Thư mục bằng chứng chứa kubeconfig với thông tin xác thực
-cluster. Giữ riêng tệp đó khi chia sẻ log.
+Chạy từ gốc dự án. Lưu kubeconfig có thông tin xác thực trong thư mục riêng ngoài repo và lưu log vào thư mục bằng chứng.
 
 ```bash
 set -euo pipefail
 export PATH="$PWD/third_party/bin:$PATH"
 evidence="$(mktemp -d "$PWD/phase4-runtime.XXXXXXXX")"
-export KUBECONFIG="$evidence/kubeconfig"
-kind create cluster --name mec-k8s --config infrastructure/kind/cluster.yaml --wait 180s
+private="$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/mec-kubeconfig.XXXXXXXX")"
+umask 077
+export KUBECONFIG="$private/kubeconfig"
+kind create cluster --name mec-k8s --config infrastructure/kind/cluster.yaml --kubeconfig "$KUBECONFIG" --wait 180s
 kubectl --context kind-mec-k8s wait --for=condition=Ready node --all --timeout=120s
 ```
 
-Nếu `mec-k8s` đã tồn tại, xuất kubeconfig cho đúng cluster bằng
-`kind export kubeconfig --name mec-k8s --kubeconfig "$KUBECONFIG"` và xác nhận
-node Ready. Các lệnh kubectl dùng context `kind-mec-k8s`.
+Nếu `mec-k8s` đã tồn tại, đặt `KUBECONFIG` tới tệp riêng do người vận hành cung cấp và xác nhận node Ready. Các lệnh kubectl dùng context `kind-mec-k8s`.
 
 Nếu API qua cổng loopback bị TLS handshake timeout và host Linux có thể
 truy cập IP Docker của node, dùng API trực tiếp của node trong kubeconfig
