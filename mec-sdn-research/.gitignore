@@ -2,4 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 config/local.env
-
+/phase*-runtime.*/kubeconfig
+/infrastructure/open5gs/subscriber.local.json
+/infrastructure/ueransim/generated/ue.yaml

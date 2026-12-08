@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
+: "${KUBECONFIG:?Đặt KUBECONFIG tới một tệp kubeconfig riêng của lab}"
+test -f "$KUBECONFIG" && test -r "$KUBECONFIG" || exit 1
+export KUBECONFIG="$(realpath -- "$KUBECONFIG")"
 evidence="$(cd "$(dirname "$0")" && pwd)"
 cd "$(dirname "$evidence")"
-export PATH="$PWD/third_party/bin:$PATH" KUBECONFIG="$evidence/kubeconfig"
+export PATH="$PWD/third_party/bin:$PATH"
 kube() { kubectl --context kind-mec-k8s --request-timeout=20s "$@"; }
 trap 'rc=$?; trap - ERR; kube -n mec get pods,svc,endpointslices -o wide >"$evidence/phase4-kube-failure.log" 2>&1 || true; kube -n mec logs deployment/mec --tail=100 >"$evidence/phase4-pod-failure.log" 2>&1 || true; printf "Phase 4 stopped at exit %s\n" "$rc" >&2; exit "$rc"' ERR
 test -s "$KUBECONFIG"

@@ -38,18 +38,20 @@ Trong lượt này, nới policer đi cùng throughput HTTP tăng và ít drop h
 
 ## Lệnh tái hiện
 
-Chạy từ gốc `mec-sdn-research` khi lab Phase 5/6 đang hoạt động và kubeconfig trỏ đúng cluster. Lệnh tạo thư mục bằng chứng mới và dừng nếu pipeline lỗi. [Runbook Phase 5](https://github.com/phuongchi938158-glitch/DATN/blob/644688dcb9be90deb6261309d384e1ceaf36f9dd/mec-sdn-research/docs/05-orchestrator.md) · [Profile Phase 6](https://github.com/phuongchi938158-glitch/DATN/blob/644688dcb9be90deb6261309d384e1ceaf36f9dd/mec-sdn-research/docs/06-experiments.md)
+Chạy từ gốc `mec-sdn-research` khi lab Phase 5/6 đang hoạt động. Đặt `KUBECONFIG` tới một tệp riêng do người vận hành cung cấp, lưu ngoài repo, với context `kind-mec-k8s`. Lệnh tạo thư mục bằng chứng mới và dừng nếu pipeline lỗi. [Runbook Phase 5](https://github.com/phuongchi938158-glitch/DATN/blob/644688dcb9be90deb6261309d384e1ceaf36f9dd/mec-sdn-research/docs/05-orchestrator.md) · [Profile Phase 6](https://github.com/phuongchi938158-glitch/DATN/blob/644688dcb9be90deb6261309d384e1ceaf36f9dd/mec-sdn-research/docs/06-experiments.md)
 
 ```bash
 set -euo pipefail
+: "${KUBECONFIG:?Đặt KUBECONFIG tới một tệp kubeconfig riêng của lab}"
+test -f "$KUBECONFIG" && test -r "$KUBECONFIG" || exit 1
+export KUBECONFIG="$(realpath -- "$KUBECONFIG")"
 root="$PWD"
 rev=3e1ed48033e3815421ef846127359444f9feda6e
 harness="$root/phase6-runtime.issue2.xsA2ejqN/run.py"
 e="$(mktemp -d "$root/phase6-runtime.issue2.XXXXXXXX")"
 src="$(mktemp -d /tmp/mec-issue2-source.XXXXXXXX)"
-git archive "$rev" config infrastructure src scenarios | tar -x -C "$src"
+git archive "$rev" config infrastructure/ovs src scenarios | tar -x -C "$src"
 export PATH="$root/third_party/bin:$PATH"
-export KUBECONFIG="$root/phase4-runtime.bStsy9na/kubeconfig"
 cd "$src"
 export PYTHONPATH="$PWD:$PWD/src"
 python3 -m mec_orchestrator.cli inspect | tee "$e/phase5-inspect.json"

@@ -34,11 +34,13 @@ Các Pod có tiền tố `mec-54fd6d7cff-`. Bảng tính từ các cửa sổ wo
 
 ## Lệnh và sự cố
 
-Lệnh đã chạy từ gốc dự án, với kubeconfig Phase 4:
+Chạy từ gốc dự án với `KUBECONFIG` trỏ tới tệp riêng ngoài repo do người vận hành cung cấp, có context `kind-mec-k8s`.
 
 ```bash
 export PATH="$PWD/third_party/bin:$PATH"
-export KUBECONFIG="$PWD/phase4-runtime.bStsy9na/kubeconfig"
+: "${KUBECONFIG:?Đặt KUBECONFIG tới một tệp kubeconfig riêng của lab}"
+test -f "$KUBECONFIG" && test -r "$KUBECONFIG" || exit 1
+export KUBECONFIG="$(realpath -- "$KUBECONFIG")"
 export PYTHONPATH="$PWD:$PWD/src"
 e="$PWD/phase5-runtime.issue1.I8BiiQCT"
 python3 -u "$e/run.py" "$e"
