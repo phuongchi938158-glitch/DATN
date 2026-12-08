@@ -1,0 +1,12 @@
+mec-ran-ue-1
+mec-ran-gnb-1
+[2026-12-08 18:17:41.200] [ngap] [info] NG Setup procedure is successful
+mec-ran-ue-1
+[2026-12-08 18:17:44.529] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.46.0.4] is up.
+PING 10.46.0.1 (10.46.0.1) from 10.46.0.4 uesimtun0: 56(84) bytes of data.
+64 bytes from 10.46.0.1: icmp_seq=1 ttl=64 time=2.10 ms
+64 bytes from 10.46.0.1: icmp_seq=2 ttl=64 time=4.89 ms
+
+--- 10.46.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 2.099/3.493/4.887/1.394 ms

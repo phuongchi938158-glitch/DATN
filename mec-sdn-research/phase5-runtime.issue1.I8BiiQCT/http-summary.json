@@ -1,0 +1,49 @@
+{
+  "before": {
+    "offered": 10,
+    "success": 10,
+    "errors": 0,
+    "timeouts": 0,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 10
+    }
+  },
+  "scaling_up": {
+    "offered": 33,
+    "success": 33,
+    "errors": 0,
+    "timeouts": 0,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 31,
+      "mec-54fd6d7cff-2c858": 2
+    }
+  },
+  "two_ready": {
+    "offered": 13,
+    "success": 13,
+    "errors": 0,
+    "timeouts": 0,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 2,
+      "mec-54fd6d7cff-2c858": 11
+    }
+  },
+  "restoring": {
+    "offered": 68,
+    "success": 68,
+    "errors": 0,
+    "timeouts": 0,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 68
+    }
+  },
+  "after_restore": {
+    "offered": 4,
+    "success": 4,
+    "errors": 0,
+    "timeouts": 0,
+    "pods": {
+      "mec-54fd6d7cff-mm29s": 4
+    }
+  }
+}

@@ -1,0 +1,8 @@
+NAME                   READY   STATUS    RESTARTS       AGE    IP           NODE                    NOMINATED NODE   READINESS GATES
+mec-54fd6d7cff-mm29s   1/1     Running   1 (118m ago)   126m   10.244.0.5   mec-k8s-control-plane   <none>           <none>
+mec-54fd6d7cff-2c858   0/1     Pending   0              0s     <none>       <none>                  <none>           <none>
+mec-54fd6d7cff-2c858   0/1     Pending   0              0s     <none>       mec-k8s-control-plane   <none>           <none>
+mec-54fd6d7cff-2c858   0/1     ContainerCreating   0              1s     <none>       mec-k8s-control-plane   <none>           <none>
+mec-54fd6d7cff-2c858   0/1     Running             0              3s     10.244.0.6   mec-k8s-control-plane   <none>           <none>
+mec-54fd6d7cff-2c858   1/1     Running             0              15s    10.244.0.6   mec-k8s-control-plane   <none>           <none>
+mec-54fd6d7cff-2c858   1/1     Terminating         0              24s    10.244.0.6   mec-k8s-control-plane   <none>           <none>

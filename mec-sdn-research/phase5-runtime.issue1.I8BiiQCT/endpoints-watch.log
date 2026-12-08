@@ -1,0 +1,4 @@
+SLICE       PODS                                        READY
+mec-mkzxz   mec-54fd6d7cff-mm29s,mec-54fd6d7cff-2c858   true,false
+mec-mkzxz   mec-54fd6d7cff-mm29s,mec-54fd6d7cff-2c858   true,true
+mec-mkzxz   mec-54fd6d7cff-mm29s,mec-54fd6d7cff-2c858   true,false

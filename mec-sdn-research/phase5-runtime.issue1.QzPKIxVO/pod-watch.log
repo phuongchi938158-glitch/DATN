@@ -1,0 +1,2 @@
+NAME                   READY   STATUS    RESTARTS       AGE    IP           NODE                    NOMINATED NODE   READINESS GATES
+mec-54fd6d7cff-mm29s   1/1     Running   1 (117m ago)   125m   10.244.0.5   mec-k8s-control-plane   <none>           <none>

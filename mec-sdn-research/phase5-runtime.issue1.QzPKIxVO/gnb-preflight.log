@@ -1,0 +1,13 @@
+[2026-12-08 18:16:54.504] [rrc] [info] RRC Setup for UE[4]
+[2026-12-08 18:16:54.508] [ngap] [debug] Initial NAS message received from UE[4]
+[2026-12-08 18:16:54.509] [ngap] [error] AMF selection for UE[4] failed. Could not find a suitable AMF.
+[2026-12-08 18:16:54.509] [ngap] [error] AMF context not found with id: 0
+[2026-12-08 18:16:55.522] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
+[2026-12-08 18:16:56.543] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
+[2026-12-08 18:16:57.568] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
+[2026-12-08 18:16:58.593] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
+[2026-12-08 18:16:59.618] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
+[2026-12-08 18:17:15.934] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
+[2026-12-08 18:17:16.960] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
+[2026-12-08 18:17:18.163] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
+[2026-12-08 18:17:19.201] [gtp] [error] Uplink data failure, PDU session not found. UE[4] PSI[1]
