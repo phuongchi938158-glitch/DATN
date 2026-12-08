@@ -1,5 +1,7 @@
 # Issue 05 · Benchmark bốn baseline
 
+Lượt benchmark chính thức đã hoàn tất ngày 09/12/2026. [Kết quả và log](11-issue05-benchmark-results.md)
+
 Bộ profile chạy chuẩn lấy từ [PR #4](https://github.com/phuongchi938158-glitch/DATN/pull/4), commit
 `35b3350f69cb266870c4c5a04c5acda59e98dbb3`. Kiểm tra SHA-256 bằng manifest tại commit đó
 trước khi phát tải. Checkout benchmark phải chứa đúng nội dung YAML đã bàn giao. [Manifest SHA-256](https://github.com/phuongchi938158-glitch/DATN/blob/35b3350f69cb266870c4c5a04c5acda59e98dbb3/mec-sdn-research/phase6-runtime.issue04-scale.Dx9rhfug/calibrated-sha256.txt)
