@@ -1,0 +1,51 @@
+name: mec-ran
+
+x-ran: &ran
+  image: "mec-ueransim:${UERANSIM_COMMIT:?render RAN configuration first}"
+  pull_policy: never
+  cap_drop: [ALL]
+
+services:
+  gnb:
+    <<: *ran
+    user: "10001:10001"
+    build:
+      context: .
+      args:
+        BASE_IMAGE: "${BASE_IMAGE:?}"
+        UERANSIM_COMMIT: "${UERANSIM_COMMIT:?}"
+        UERANSIM_ARCHIVE_SHA256: "${UERANSIM_ARCHIVE_SHA256:?}"
+    command: [nr-gnb, -c, /etc/mec-ran/gnb.yaml]
+    volumes:
+      - type: bind
+        source: ./generated/gnb.yaml
+        target: /etc/mec-ran/gnb.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      core:
+        ipv4_address: "${IP_GNB:?}"
+
+  ue:
+    <<: *ran
+    user: "0:0"
+    cap_add: [NET_ADMIN]
+    devices:
+      - /dev/net/tun:/dev/net/tun:rw
+    command: [nr-ue, -c, /etc/mec-ran/ue.yaml, --no-routing-config]
+    volumes:
+      - type: bind
+        source: ./generated/ue.yaml
+        target: /etc/mec-ran/ue.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      core:
+        ipv4_address: "${IP_UE:?}"
+
+networks:
+  core:
+    name: mec-core-n2-n3
+    external: true

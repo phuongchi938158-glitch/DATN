@@ -1,0 +1,24 @@
+# Docker Snap compatibility: see Canonical docker-snap Usage notes.
+services:
+  nrf:
+    security_opt: !reset []
+  scp:
+    security_opt: !reset []
+  amf:
+    security_opt: !reset []
+  smf:
+    security_opt: !reset []
+  upf:
+    security_opt: !reset []
+  ausf:
+    security_opt: !reset []
+  udm:
+    security_opt: !reset []
+  udr:
+    security_opt: !reset []
+  nssf:
+    security_opt: !reset []
+  pcf:
+    security_opt: !reset []
+  bsf:
+    security_opt: !reset []

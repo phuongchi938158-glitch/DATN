@@ -1,0 +1,164 @@
+name: mec-core
+
+x-core: &core
+  image: "mec-open5gs:${OPEN5GS_COMMIT:?render core configuration first}"
+  pull_policy: never
+  user: "10001:10001"
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - type: bind
+      source: ./generated/configs
+      target: /etc/mec-core
+      read_only: true
+      bind:
+        create_host_path: false
+
+services:
+  mongo:
+    image: "${MONGO_IMAGE:?render core configuration first}"
+    volumes:
+      - mongodb:/data/db
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, "quit(db.adminCommand({ping:1}).ok === 1 ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      core:
+        ipv4_address: "${IP_MONGO:?}"
+
+  nrf:
+    <<: *core
+    build:
+      context: .
+      args:
+        BASE_IMAGE: "${BASE_IMAGE:?}"
+        OPEN5GS_COMMIT: "${OPEN5GS_COMMIT:?}"
+        OPEN5GS_ARCHIVE_SHA256: "${OPEN5GS_ARCHIVE_SHA256:?}"
+        FREEDIAMETER_REV: "${FREEDIAMETER_REV:?}"
+        LIBTINS_REV: "${LIBTINS_REV:?}"
+        PROMETHEUS_CLIENT_C_REV: "${PROMETHEUS_CLIENT_C_REV:?}"
+        USRSCTP_REV: "${USRSCTP_REV:?}"
+    command: [/usr/local/bin/open5gs-nrfd, -c, /etc/mec-core/nrf.yaml]
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, --show-error, --http2-prior-knowledge, --max-time, "3", "http://${IP_NRF:?}:7777/nnrf-nfm/v1/nf-instances"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 5s
+    networks:
+      core:
+        ipv4_address: "${IP_NRF:?}"
+
+  scp:
+    <<: *core
+    command: [/usr/local/bin/open5gs-scpd, -c, /etc/mec-core/scp.yaml]
+    depends_on:
+      nrf:
+        condition: service_healthy
+    networks:
+      core:
+        ipv4_address: "${IP_SCP:?}"
+
+  amf:
+    <<: *core
+    command: [/usr/local/bin/open5gs-amfd, -c, /etc/mec-core/amf.yaml]
+    depends_on: [scp]
+    networks:
+      core:
+        ipv4_address: "${IP_AMF:?}"
+
+  smf:
+    <<: *core
+    command: [/usr/local/bin/open5gs-smfd, -c, /etc/mec-core/smf.yaml]
+    depends_on: [scp, upf]
+    networks:
+      core:
+        ipv4_address: "${IP_SMF:?}"
+
+  upf:
+    <<: *core
+    user: "0:0"
+    cap_add: [NET_ADMIN]
+    devices:
+      - /dev/net/tun:/dev/net/tun:rw
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    environment:
+      UE_TUN: "${UE_TUN:?}"
+      UE_GATEWAY_CIDR: "${UE_GATEWAY_CIDR:?}"
+    command: [/usr/local/bin/mec-upf]
+    networks:
+      core:
+        ipv4_address: "${IP_UPF:?}"
+
+  ausf:
+    <<: *core
+    command: [/usr/local/bin/open5gs-ausfd, -c, /etc/mec-core/ausf.yaml]
+    depends_on: [scp]
+    networks:
+      core:
+        ipv4_address: "${IP_AUSF:?}"
+
+  udm:
+    <<: *core
+    command: [/usr/local/bin/open5gs-udmd, -c, /etc/mec-core/udm.yaml]
+    depends_on: [scp]
+    networks:
+      core:
+        ipv4_address: "${IP_UDM:?}"
+
+  udr:
+    <<: *core
+    command: [/usr/local/bin/open5gs-udrd, -c, /etc/mec-core/udr.yaml]
+    depends_on:
+      scp:
+        condition: service_started
+      mongo:
+        condition: service_healthy
+    networks:
+      core:
+        ipv4_address: "${IP_UDR:?}"
+
+  nssf:
+    <<: *core
+    command: [/usr/local/bin/open5gs-nssfd, -c, /etc/mec-core/nssf.yaml]
+    depends_on: [scp]
+    networks:
+      core:
+        ipv4_address: "${IP_NSSF:?}"
+
+  pcf:
+    <<: *core
+    command: [/usr/local/bin/open5gs-pcfd, -c, /etc/mec-core/pcf.yaml]
+    depends_on:
+      scp:
+        condition: service_started
+      mongo:
+        condition: service_healthy
+    networks:
+      core:
+        ipv4_address: "${IP_PCF:?}"
+
+  bsf:
+    <<: *core
+    command: [/usr/local/bin/open5gs-bsfd, -c, /etc/mec-core/bsf.yaml]
+    depends_on: [scp]
+    networks:
+      core:
+        ipv4_address: "${IP_BSF:?}"
+
+networks:
+  core:
+    name: mec-core-n2-n3
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: "${CORE_SUBNET:?}"
+          gateway: "${CORE_GATEWAY:?}"
+
+volumes:
+  mongodb:

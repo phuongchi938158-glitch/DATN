@@ -1,0 +1,7 @@
+FROM python:3.12.12-alpine
+ENV PYTHONPATH=/app/src PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY src/ /app/src/
+USER 10001:10001
+EXPOSE 8080
+CMD ["python", "-m", "mec_service.app"]

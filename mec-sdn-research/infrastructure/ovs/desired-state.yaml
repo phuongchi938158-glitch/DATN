@@ -1,0 +1,18 @@
+protocol: OpenFlow13
+ports:
+  upf:
+    host: mec-n6-upf
+    peer: mecn6u0
+    ofport: 1
+  edge:
+    host: mec-n6-edge
+    peer: mecn6e0
+    ofport: 2
+forwarding:
+  allow_arp_between_ports: true
+  allow_icmp: true
+response_policing:
+  interface_role: edge
+  direction: ingress
+  rate_unit: kbps
+  burst_unit: kbit

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+config/local.env
+
+/third_party/
+/infrastructure/open5gs/generated/
+/infrastructure/open5gs/subscriber.local.json
+/phase1-runtime.*/
+/infrastructure/ueransim/generated/
+/phase2-runtime.*/
+/phase3-runtime.*/
+/phase4-runtime.*/
+/phase5-runtime.*/
+/phase6-runtime.*/

@@ -1,0 +1,42 @@
+# Proposed lab-only address plan. Review overlap with the target host before up.
+core:
+  bridge_subnet: 172.30.45.0/24
+  bridge_gateway: 172.30.45.1
+  addresses:
+    mongo: 172.30.45.2
+    nrf: 172.30.45.10
+    scp: 172.30.45.11
+    amf: 172.30.45.12
+    smf: 172.30.45.13
+    upf: 172.30.45.14
+    ausf: 172.30.45.15
+    udm: 172.30.45.16
+    udr: 172.30.45.17
+    nssf: 172.30.45.18
+    pcf: 172.30.45.19
+    bsf: 172.30.45.20
+  ue_subnet: 10.46.0.0/16
+  ue_gateway: 10.46.0.1
+  ue_tun: ogstun
+  mcc: "999"
+  mnc: "70"
+  tac: 1
+  sst: 1
+  sd: "000001"
+  dnn: internet
+ran:
+  implementation: ueransim
+  gnb_address: 172.30.45.30
+  ue_address: 172.30.45.31
+n6:
+  subnet: 10.47.0.0/30
+  upf_address: 10.47.0.1
+  edge_address: 10.47.0.2
+  ovs_bridge: mec-n6-br
+  response_policing_direction: ingress_on_kind_facing_ovs_port
+kubernetes:
+  profile: kind_single_node
+  cluster_name: mec-k8s
+  kube_context: kind-mec-k8s
+  service_type: NodePort
+  node_port: 30080

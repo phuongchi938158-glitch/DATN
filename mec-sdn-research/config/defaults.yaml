@@ -1,0 +1,12 @@
+mec:
+  initial_replicas: 1
+  cpu_limit_millicores: 500
+  memory_limit_mib: 128
+sla:
+  latency_limit_ms: 500
+  allowed_violation_ratio: REPLACE_ME
+  sustained_windows: 2
+control:
+  max_replicas: 3
+  high_rate_kbps: REPLACE_ME
+  cooldown_seconds: REPLACE_ME

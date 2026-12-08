@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mec-settings
+data:
+  MEC_PORT: "8080"
+  MEC_DEFAULT_ITERATIONS: "75000"
+  MEC_MAX_ITERATIONS: "300000"
+  MEC_MAX_PAYLOAD_BYTES: "1048576"
+  MEC_MAX_INFLIGHT: "2"
