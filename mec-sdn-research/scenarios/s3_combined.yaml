@@ -10,7 +10,7 @@ initial_burst_kbit: 400
 expected_bottleneck: combined
 phases:
 - name: steady
-  windows: 6
+  windows: 14
   offered_rps: 24
   pbkdf2_iterations: 75000
   response_payload_bytes: 65536

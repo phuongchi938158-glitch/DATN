@@ -4,12 +4,12 @@
 
 | Profile | YAML dùng cho Issue 05 | Cấu hình tải | Kiểm chứng chính |
 |---|---|---|---|
-| S1 · Compute | [s1_compute.yaml](../scenarios/s1_compute.yaml) | 12 RPS, 12.000 vòng, payload 0, 1 replica và policing tắt | Hai lần đối chứng tách được hai cửa sổ liên tiếp vượt 5% ở 1 replica và đạt ≤5% ở 2 replica |
+| S1 · Compute | [s1_compute.yaml](../scenarios/s1_compute.yaml) | 14 × 5 s ở 12 RPS, 12.000 vòng, payload 0, 1 replica và policing tắt | Hai lần đối chứng tách được hai cửa sổ liên tiếp vượt 5% ở 1 replica và đạt ≤5% ở 2 replica |
 | S2 · N6 | [s2_network.yaml](../scenarios/s2_network.yaml) | 24 RPS, payload 64 KiB, 0 vòng, 1 replica, 4.000 kbps và burst 400 kbit | Tốc độ drop giảm 77–78% khi nới lên 20.000 kbps qua hai cặp đối chứng |
-| S3 · Kết hợp | [s3_combined.yaml](../scenarios/s3_combined.yaml) | 24 RPS, 75.000 vòng, payload 64 KiB, 1 replica, 4.000 kbps và burst 400 kbit | CPU throttle và policer drop cùng xuất hiện, ma trận 2×2 cho thấy tác động từng actuator và giới hạn phục hồi |
+| S3 · Kết hợp | [s3_combined.yaml](../scenarios/s3_combined.yaml) | 14 × 5 s ở 24 RPS, 75.000 vòng, payload 64 KiB, 1 replica, 4.000 kbps và burst 400 kbit | CPU throttle và policer drop cùng xuất hiện, ma trận 2×2 cho thấy tác động từng actuator và giới hạn phục hồi |
 | S4 · Động | [s4_dynamic.yaml](../scenarios/s4_dynamic.yaml) | 4 → 14 → 4 RPS, 12.000 vòng, payload 0, policing tắt, pha cao 70 giây | Hai lượt compute đều hội tụ và phục hồi trong pha cao từ 21,46 đến 41,08 giây sau lần hội tụ đầu |
 
-[SHA-256 của bốn YAML](../phase6-runtime.issue04.2ksao8Pz/calibrated-sha256.txt) · [Cấu hình hiệu lực và kết quả từng lượt](../phase6-runtime.issue04.2ksao8Pz/results.csv)
+[SHA-256 của bốn YAML cuối](../phase6-runtime.issue04-scale.Dx9rhfug/calibrated-sha256.txt) · [Cấu hình hiệu lực và kết quả từng lượt](../phase6-runtime.issue04.2ksao8Pz/results.csv)
 
 ## Môi trường và bằng chứng
 
@@ -21,7 +21,7 @@ Smoke đầu có HTTP 4/4 nhưng thiếu CPU. Kubelet từ chối `nodes/proxy` 
 
 ## Cách đọc kết quả
 
-Tất cả trial dùng ngưỡng 5%, SLO HTTP 500 ms, cửa sổ 5 giây, timeout 2 giây, worker tối đa 64 request in-flight và giới hạn trễ lịch 50 ms. Tỷ lệ vi phạm tính trên toàn bộ offered. P95 chỉ tính response HTTP 200 hợp lệ. Hai cửa sổ xác nhận phải liền kề trong cùng pha với đủ offered và admitted. Cửa sổ đánh số từ 0. [Phương pháp và coverage](../phase6-runtime.issue04.2ksao8Pz/method.md) · [Runner Phase 6](06-experiments.md)
+Tất cả trial dùng ngưỡng 5%, SLO HTTP 500 ms, cửa sổ 5 giây, timeout 2 giây, worker tối đa 64 request in-flight và giới hạn trễ lịch 50 ms. Tỷ lệ vi phạm tính trên toàn bộ offered. P95 chỉ tính response HTTP 200 hợp lệ. Hai cửa sổ xác nhận phải liền kề trong cùng pha và có đủ bản ghi offered. Cửa sổ đánh số từ 0. [Phương pháp và coverage](../phase6-runtime.issue04.2ksao8Pz/method.md) · [Runner Phase 6](06-experiments.md)
 
 CPU là tỷ lệ tổng delta kỳ throttled trên tổng delta kỳ CPU có cùng identity. Drop lấy từ `tc` ingress trên `mec-n6-edge`, đối chiếu với rate/burst từ OVSDB. Bảng chuẩn hóa drop theo giây có mẫu khi so sánh coverage khác nhau. Policing tắt được ghi `null` cho drop do không có action police. [Số liệu theo pha](../phase6-runtime.issue04.2ksao8Pz/results.csv) · [Số liệu theo cửa sổ](../phase6-runtime.issue04.2ksao8Pz/analysis.json)
 
@@ -98,9 +98,21 @@ tar -xzf "$evidence/raw-evidence.tar.gz" -C "$evidence"
 python3 "$evidence/verify-evidence.py" "$evidence"
 ```
 
+## Cửa sổ sau hội tụ ở S1 và S3
+
+Các lượt đối chứng 30 giây được giữ làm bằng chứng hiệu chuẩn tải. Cặp vi phạm S1 ở cửa sổ 3–4 chỉ xuất hiện sau giây 25 ở một lượt pilot. Với thời gian scale đã quan sát khoảng 17–18 giây, lịch 30 giây có thể hết trước hội tụ. YAML bàn giao kéo dài pha steady của cả S1 và S3 lên **14 cửa sổ, 70 giây**, giữ nguyên khối lượng công việc mỗi giây, cấu hình OVS, ngưỡng 5% và seed 6. Mỗi policy trong cùng một suite dùng cùng thời lượng. [Cửa sổ pilot S1](../phase6-runtime.issue04.2ksao8Pz/s1-r1-12rps-12000-calibration/run/001-fixed/windows.csv) · [Đo scale Issue 01](08-issue1-scale-mec.md)
+
+| Trial live | Gửi action từ đầu tải | Hội tụ từ đầu tải | Cửa sổ trọn vẹn sau hội tụ |
+|---|---:|---:|---|
+| S1 compute | 11,65 s | 29,99 s, 2 Ready | **8**, index 6–13. [Cửa sổ](../phase6-runtime.issue04-scale.Dx9rhfug/s1-scale/run/001-compute/windows.csv) · [Action](../phase6-runtime.issue04-scale.Dx9rhfug/s1-scale/run/001-compute/actions.json) |
+| S3 compute | 12,91 s | 30,64 s, 2 Ready | **7**, index 7–13. [Cửa sổ](../phase6-runtime.issue04-scale.Dx9rhfug/s3-scale/run/001-compute/windows.csv) · [Action](../phase6-runtime.issue04-scale.Dx9rhfug/s3-scale/run/001-compute/actions.json) |
+| S3 joint | 21,10 s | 41,37 s, 2 Ready | **5**, index 9–13. [Cửa sổ](../phase6-runtime.issue04-scale.Dx9rhfug/s3-joint-scale/run/001-joint/windows.csv) · [Action](../phase6-runtime.issue04-scale.Dx9rhfug/s3-joint-scale/run/001-joint/actions.json) |
+
+Cửa sổ đầy đủ bắt đầu từ hoặc sau `converged`, dài đúng 5 giây, thuộc cùng pha và có đủ bản ghi offered. Chỉ số sau hội tụ cần ít nhất hai cửa sổ liền nhau. Khi thiếu cặp này trong benchmark, báo chỉ số sau hội tụ là `null` và giữ các kết quả SLA hợp lệ của trial. [Bảng kiểm chứng scale](../phase6-runtime.issue04-scale.Dx9rhfug/scale-summary.json) · [Snapshot cuối](../phase6-runtime.issue04-scale.Dx9rhfug/lab-final.json) · [Gói log bổ sung](../phase6-runtime.issue04-scale.Dx9rhfug/raw-evidence.tar.gz)
+
 ## Kiểm tra bàn giao
 
-Đã đối chiếu **27 trial live** với snapshot gốc. Mỗi lượt có `restored=true`, offered bằng admitted và đủ bản ghi telemetry. Snapshot cuối có 1 replica và 1 endpoint Ready, OVSDB 0/0, `tc` không cài police và UE nhận HTTP 200 ở `/readyz`. Bốn YAML khớp cấu hình hiệu lực của các lượt được chọn. [Kiểm tra 27 bộ bằng chứng](../phase6-runtime.issue04.2ksao8Pz/verify-evidence.log) · [Snapshot cuối](../phase6-runtime.issue04.2ksao8Pz/lab-final.json) · [Validate YAML](../phase6-runtime.issue04.2ksao8Pz/validate-calibrated.log) · [Test offline](../phase6-runtime.issue04.2ksao8Pz/offline-tests.log)
+Đã đối chiếu **27 trial live** với snapshot gốc. Mỗi lượt có `restored=true`, offered bằng admitted và đủ bản ghi telemetry. Snapshot cuối có 1 replica và 1 endpoint Ready, OVSDB 0/0, `tc` không cài police và UE nhận HTTP 200 ở `/readyz`. S1 và S3 dùng tải đã hiệu chuẩn với thời lượng 70 giây từ các lượt kiểm tra scale bổ sung. [Kiểm tra 27 bộ bằng chứng](../phase6-runtime.issue04.2ksao8Pz/verify-evidence.log) · [Snapshot cuối](../phase6-runtime.issue04.2ksao8Pz/lab-final.json) · [Validate YAML](../phase6-runtime.issue04.2ksao8Pz/validate-calibrated.log) · [Test offline](../phase6-runtime.issue04.2ksao8Pz/offline-tests.log)
 
 Trong quá trình hiệu chỉnh, một lỗi shell xảy ra sau khi runner đã trả kết quả hoàn nguyên. Kiểm tra độc lập xác nhận snapshot trước/sau khớp nhau. Một lỗi tham số seed khác dừng ở wrapper trước khi gọi runner. Đã sửa wrapper và chạy tiếp theo snapshot gốc. [Ghi chú điều chỉnh](../phase6-runtime.issue04.2ksao8Pz/calibration-notes.txt) · [Lỗi và snapshot kiểm tra lại](../phase6-runtime.issue04.2ksao8Pz/wrapper-seed-error)
 
@@ -108,4 +120,4 @@ Trong quá trình hiệu chỉnh, một lỗi shell xảy ra sau khi runner đã
 
 Dùng cùng YAML khởi đầu cho `fixed`, `compute`, `network` và `joint` trên mỗi profile. Giữ image, giới hạn 500 mCPU mỗi Pod, cấu hình worker, ngưỡng pilot và SLO như trong bằng chứng. Chạy tối thiểu **5 lần mỗi policy/profile**, xáo thứ tự policy theo seed đã lưu. Biên dao động giữa hai lượt pilot đủ để cần thu phân bố, đặc biệt S1 một replica và S2 ở 20 Mbit/s. Nếu ước lượng quanh ngưỡng 5% tiếp tục đổi dấu hoặc khoảng bất định chồng lấn nhiều, tăng lên 7–10 lần trước khi chốt kết luận.
 
-Loại khỏi so sánh hiệu năng những trial có preflight/restore lỗi, topology hoặc lịch chào tải lệch cấu hình, hay mất dữ liệu worker làm thiếu mẫu số. Chạy lại khi scheduler hoặc giới hạn in-flight làm lệch đáng kể admitted giữa các policy cùng profile. Ghi riêng tỷ lệ admitted và lý do loại. Các trường hợp HTTP lỗi, timeout hoặc chưa phục hồi với trial hợp lệ vẫn là kết quả benchmark. Khi telemetry thiếu coverage, giữ bộ đếm là `null` và đánh dấu phần quy kết bị thiếu bằng chứng.
+Giữ trial trong kết quả chính khi lab, lịch chào tải và bản ghi offered hợp lệ. Tính `inflight_limit`, timeout và lỗi HTTP trong mẫu số offered. Request chậm do hệ thống quá tải có thể làm đầy giới hạn in-flight và giảm admitted. Ghi admitted và từng nhóm lỗi để giải thích chênh lệch. Chỉ loại vì bộ phát tải khi có bằng chứng lỗi độc lập với hệ thống đang đo, chẳng hạn tiến trình worker thoát lỗi hoặc sai/mất bản ghi lịch phát. Ghi nguồn bằng chứng và lý do loại. Khi preflight, cấu hình hoặc restore sai, giữ artifact và đánh dấu trial không hợp lệ. Khi telemetry thiếu coverage, giữ bộ đếm là `null` và đánh dấu phần quy kết bị thiếu bằng chứng.

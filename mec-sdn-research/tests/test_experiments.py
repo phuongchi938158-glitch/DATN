@@ -49,7 +49,9 @@ class ExperimentMetricsTests(unittest.TestCase):
         self.assertEqual(scenario.latency_ms, 500)
         self.assertEqual(scenario.initial_policing, Policing(0, 0))
         self.assertEqual(scenario.initial_replicas, 1)
-        self.assertTrue(all(w.offered_rps == 12 and w.iterations == 12000 for w in scenario.windows))
+        self.assertEqual(len(scenario.windows), 14)
+        self.assertTrue(all(w.seconds == 5 and w.offered_rps == 12 and w.iterations == 12000
+                            for w in scenario.windows))
 
 
 def window_rows(*ratios):
