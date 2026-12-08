@@ -1,0 +1,43 @@
+{
+  "policy": "fixed",
+  "status": "complete",
+  "sustained_windows": 2,
+  "recovery_seconds": null,
+  "sla_violation_episodes": 3,
+  "sla_unrecovered_episodes": 1,
+  "sla_longest_recovery_seconds": 25,
+  "sla_violation_episodes_by_phase": {
+    "peak": 2,
+    "low": 1,
+    "cool": 0
+  },
+  "sla_episodes": [
+    {
+      "phase": "peak",
+      "start_window": 0,
+      "start": 0,
+      "status": "recovered",
+      "recovery_window": 4,
+      "recovered_at": 25,
+      "duration_seconds": 25
+    },
+    {
+      "phase": "peak",
+      "start_window": 5,
+      "start": 25,
+      "status": "recovered",
+      "recovery_window": 7,
+      "recovered_at": 40,
+      "duration_seconds": 15
+    },
+    {
+      "phase": "low",
+      "start_window": 8,
+      "start": 40,
+      "status": "unrecovered",
+      "recovery_window": null,
+      "recovered_at": null,
+      "duration_seconds": null
+    }
+  ]
+}
