@@ -1,0 +1,8 @@
+filter protocol all pref 1 matchall chain 0
+filter protocol all pref 1 matchall chain 0 handle 0x1
+  not_in_hw (rule hit 4262)
+	action order 1:  police 0x1 rate 4Mbit burst 50Kb mtu 64Kb action drop/continue overhead 0b
+	ref 1 bind 1  installed 8 sec used 0 sec firstused 8 sec
+	Action statistics:
+	Sent 6622403 bytes 5606 pkt (dropped 985, overlimits 985 requeues 0)
+	backlog 0b 0p requeues 0

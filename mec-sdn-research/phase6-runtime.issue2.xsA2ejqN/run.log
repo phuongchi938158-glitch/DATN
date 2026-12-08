@@ -1,0 +1,29 @@
+original_snapshot {'state': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 0, 'burst_kbit': 0}}}
+original_tc {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 0, 'burst_kbit': 0}, 'observed': {'mono': 13815.790159877, 'ifindex': 100, 'action_index': None, 'drops': None, 'matches': True}, 'tc_text_values': []}
+send_0_to_4000 {'expected': {'rate_kbps': 0, 'burst_kbit': 0}, 'desired': {'rate_kbps': 4000, 'burst_kbit': 400}}
+ack_4000 {}
+trial_snapshot {'state': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 4000, 'burst_kbit': 400}}}
+ready_low {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 4000, 'burst_kbit': 400}, 'observed': {'mono': 13818.656386022, 'ifindex': 100, 'action_index': 1, 'drops': 0, 'matches': True}, 'tc_text_values': [('4Mbit', '50Kb')]}
+worker_schedule {'schedule': {'event': 'start', 'started': 13820.628635943, 'end': 13850.628635943}}
+plan {'plan': {'policy': 'network', 'observation': {'violation_ratio': 0.4, 'replicas': 1, 'rate_kbps': 4000}, 'before': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 4000, 'burst_kbit': 400}}, 'action': {'reason': 'Relax active policing', 'replicas': None, 'rate_kbps': 20000}}, 'synthetic_input': True}
+end_low {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 4000, 'burst_kbit': 400}, 'observed': {'mono': 13828.079151867, 'ifindex': 100, 'action_index': 1, 'drops': 891, 'matches': True}, 'tc_text_values': [('4Mbit', '50Kb')]}
+send_4000_to_20000 {'expected': {'rate_kbps': 4000, 'burst_kbit': 400}, 'desired': {'rate_kbps': 20000, 'burst_kbit': 400}}
+ack_20000 {}
+target_snapshot {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 20000, 'burst_kbit': 400}}
+ready_target {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 20000, 'burst_kbit': 400}, 'observed': {'mono': 13832.393696676, 'ifindex': 100, 'action_index': 2, 'drops': 28, 'matches': True}, 'tc_text_values': [('20Mbit', '50Kb')]}
+end_target {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 20000, 'burst_kbit': 400}, 'observed': {'mono': 13840.409657723, 'ifindex': 100, 'action_index': 2, 'drops': 168, 'matches': True}, 'tc_text_values': [('20Mbit', '50Kb')]}
+send_20000_to_4000 {'expected': {'rate_kbps': 20000, 'burst_kbit': 400}, 'desired': {'rate_kbps': 4000, 'burst_kbit': 400}}
+ack_4000 {}
+restore_snapshot {'applied': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 20000, 'burst_kbit': 400}}, 'restored': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 4000, 'burst_kbit': 400}}}
+ready_low_again {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 4000, 'burst_kbit': 400}, 'observed': {'mono': 13844.381412865, 'ifindex': 100, 'action_index': 1, 'drops': 255, 'matches': True}, 'tc_text_values': [('4Mbit', '50Kb')]}
+worker_window {'index': 1, 'offered': 120}
+worker_window {'index': 2, 'offered': 120}
+worker_window {'index': 3, 'offered': 120}
+worker_window {'index': 4, 'offered': 120}
+worker_window {'index': 5, 'offered': 120}
+end_low_again {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 4000, 'burst_kbit': 400}, 'observed': {'mono': 13851.353091958, 'ifindex': 100, 'action_index': 1, 'drops': 985, 'matches': True}, 'tc_text_values': [('4Mbit', '50Kb')]}
+http_summary {'stages': {'low_before': {'offered': 179, 'success': 52, 'timeouts': 3, 'errors': {'http_status': 124}, 'seconds': 7.450515923999774, 'drop_delta': 891, 'response_mbps': 3.6766205561365135, 'pods': {'mec-54fd6d7cff-mm29s': 52}}, 'apply_transition': {'offered': 104, 'success': 65, 'timeouts': 0, 'errors': {'http_status': 39}, 'seconds': 4.314544808999926, 'drop_delta': None, 'response_mbps': 7.9361567710631205, 'pods': {'mec-54fd6d7cff-mm29s': 65}}, 'target': {'offered': 192, 'success': 192, 'timeouts': 0, 'errors': {}, 'seconds': 8.015961047000019, 'drop_delta': 140, 'response_mbps': 12.617627182439046, 'pods': {'mec-54fd6d7cff-mm29s': 192}}, 'restore_transition': {'offered': 96, 'success': 66, 'timeouts': 2, 'errors': {'http_status': 28}, 'seconds': 3.9717551419998927, 'drop_delta': None, 'response_mbps': 8.753717879620721, 'pods': {'mec-54fd6d7cff-mm29s': 66}}, 'low_after': {'offered': 149, 'success': 37, 'timeouts': 1, 'errors': {'http_status': 111}, 'seconds': 6.247223078000388, 'drop_delta': 730, 'response_mbps': 3.119942373858478, 'pods': {'mec-54fd6d7cff-mm29s': 37}}}}
+send_4000_to_0 {'expected': {'rate_kbps': 4000, 'burst_kbit': 400}, 'desired': {'rate_kbps': 0, 'burst_kbit': 0}}
+ack_0 {}
+lab_restored {'state': {'deployment': {'desired': 1, 'ready': 1, 'available': 1, 'updated': 1, 'ready_endpoints': 1, 'terminating_pods': 0, 'generation_observed': True}, 'policing': {'rate_kbps': 0, 'burst_kbit': 0}}}
+cleanup_tc {'port': 'mec-n6-edge', 'expected': {'rate_kbps': 0, 'burst_kbit': 0}, 'observed': {'mono': 13856.322668512, 'ifindex': 100, 'action_index': None, 'drops': None, 'matches': True}, 'tc_text_values': []}
