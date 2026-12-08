@@ -1,42 +1,39 @@
 # Issue 05 · Benchmark bốn baseline
 
-**Chuẩn bị xong, chờ profile Issue 04.** SHA runner dùng để chuẩn bị và kiểm thử là
-`e040aabd81ca7e5e2294c4f723a50a0f8c31f6c2`. SHA này chứa merge
-`e037f7323747a1f0c1d0b269209918e4064a6222` của [PR #1](https://github.com/phuongchi938158-glitch/DATN/pull/1).
-Runner, policy và schema được tái sử dụng từ SHA này. SHA dùng cho benchmark
-sẽ được chốt và kiểm tra lại sau bàn giao. [Giao diện policy và schema báo cáo](06-experiments.md)
+Bộ profile chạy chuẩn lấy từ [PR #4](https://github.com/phuongchi938158-glitch/DATN/pull/4), commit
+`35b3350f69cb266870c4c5a04c5acda59e98dbb3`. Kiểm tra SHA-256 bằng manifest tại commit đó
+trước khi phát tải. Checkout benchmark phải chứa đúng nội dung YAML đã bàn giao. [Manifest SHA-256](https://github.com/phuongchi938158-glitch/DATN/blob/35b3350f69cb266870c4c5a04c5acda59e98dbb3/mec-sdn-research/phase6-runtime.issue04-scale.Dx9rhfug/calibrated-sha256.txt)
 
 ## Ma trận và cấu hình
 
-Mỗi hàng là một suite. Một lượt lặp của suite chứa đủ bốn trial, mỗi baseline
-chạy một lần với cùng cấu hình của hàng. Các đường dẫn dưới đây dùng để nhận
-diện pilot. YAML chính thức, cấu hình hiệu lực sau hiệu chuẩn và số lượt lặp
-của cả bốn suite đều **chờ Issue 04**.
+Mỗi suite có **5 lượt lặp**, mỗi lượt chạy đủ `fixed`, `compute`, `network`
+và `joint` trên cùng YAML. Chốt seed **6** và ngưỡng tỷ lệ vi phạm **0,05**
+cho cả bốn suite. Tổng cộng 20 trial mỗi suite, 80 trial theo kế hoạch.
 
-| Suite | YAML pilot | Lịch tải pilot | Rate/burst đầu pilot (kbit/s, kbit) | Policy trong mỗi lượt lặp |
-|---|---|---|---|---|
-| S1 compute | `scenarios/s1_compute.yaml` | 6 × 5 s ở 24 RPS, 75.000 vòng PBKDF2, payload bổ sung 0 byte | 0 / 0 | fixed, compute, network, joint |
-| S2 network | `scenarios/s2_network.yaml` | 6 × 5 s ở 24 RPS, 0 vòng PBKDF2, payload 64 KiB | 4000 / 400 | fixed, compute, network, joint |
-| S3 combined | `scenarios/s3_combined.yaml` | 6 × 5 s ở 24 RPS, 75.000 vòng PBKDF2, payload 64 KiB | 4000 / 400 | fixed, compute, network, joint |
-| S4 dynamic | `scenarios/s4_dynamic.yaml` | 3 / 6 / 3 cửa sổ 5 s ở 6 / 24 / 6 RPS, 75.000 vòng PBKDF2, payload bổ sung 0 byte | 0 / 0 | fixed, compute, network, joint |
+| Suite | YAML | Lịch tải | Rate/burst đầu (kbit/s, kbit) |
+|---|---|---|---|
+| S1 compute | `scenarios/s1_compute.yaml` | 14 × 5 s ở 12 RPS, 12.000 vòng PBKDF2, payload bổ sung 0 byte | 0 / 0 |
+| S2 network | `scenarios/s2_network.yaml` | 6 × 5 s ở 24 RPS, 0 vòng PBKDF2, payload 64 KiB | 4000 / 400 |
+| S3 combined | `scenarios/s3_combined.yaml` | 14 × 5 s ở 24 RPS, 75.000 vòng PBKDF2, payload 64 KiB | 4000 / 400 |
+| S4 dynamic | `scenarios/s4_dynamic.yaml` | 3 / 14 / 3 cửa sổ 5 s ở 4 / 14 / 4 RPS, 12.000 vòng PBKDF2, payload bổ sung 0 byte | 0 / 0 |
 
-- Pilot dùng SLO latency 500 ms, 1 replica đầu, rate nới tối đa 20.000 kbit/s và
-  cooldown 5 s. Manifest MEC hiện đặt limit 500m CPU và 128Mi memory mỗi
-  container. Xác nhận limit hiệu lực trên Deployment và Pod Ready của lab sau
-  bàn giao vì runner đọc limit từ Pod và chỉ cấu hình số replica cùng rate/burst.
-- Khoá theo suite lịch pha, RPS, workload, kích thước payload, SLO, ngưỡng tỷ lệ
-  vi phạm, replica đầu, rate/burst đầu, rate nới, limit CPU/memory, cửa sổ,
-  cooldown, timeout, drain, in-flight và ngưỡng scheduler late. Lưu cấu hình
-  hiệu lực trong `suite.json`, thông số trial trong `trial.json.parameters` và
-  manifest/readback tài nguyên trong hồ sơ lần chạy. Trial runner lấy ngưỡng
-  tỷ lệ vi phạm từ `--allowed-violation-ratio`. Defaults dùng
-  `sla.sustained_windows=2` và `control.max_replicas=3`. Khoá và ghi cả hai.
-- Chốt trước khi lấy số liệu chính thức số lượt lặp chung cho bốn policy
-  của từng profile. Dùng số trial hợp lệ, độ phân tán pilot của tỷ lệ vi phạm
-  và goodput, cùng thời lượng thực tế gồm cấu hình, cooldown, tải, drain và
-  restore. Ghi mục tiêu độ chính xác, cách tính số lượt và ngân sách thời gian.
-  Nếu pilot ít lượt để ước lượng phương sai, ghi rõ độ bất định trước khi chọn
-  số lượt. Thời lượng 30/30/30/60 s ở bảng chỉ tính lịch phát tải.
+- SLO HTTP 500 ms, 1 replica đầu, rate nới 20.000 kbit/s, cooldown 5 s.
+  Manifest MEC đặt limit 500m CPU và 128Mi memory mỗi container. Xác nhận
+  limit hiệu lực trên Deployment và Pod Ready trước suite.
+- Giữ cùng lịch pha, RPS, workload, payload, SLO, ngưỡng vi phạm, replica,
+  rate/burst, limit CPU/memory, cửa sổ, cooldown, timeout, drain, in-flight
+  và ngưỡng scheduler late giữa các policy trong từng suite. Runner dùng
+  `sla.sustained_windows=2` và `control.max_replicas=3`. Ghi thông số hiệu lực
+  trong `suite.json` và `trial.json.parameters`.
+- Năm lượt mỗi policy là lịch cố định, chọn theo độ dao động của pilot
+  giữa hai seed để mô tả trung vị, IQR và min–max. Pilot có ít lượt nên
+  các thống kê sẽ kèm số mẫu hợp lệ. Ngân sách phát tải là 90 phút,
+  cộng thời gian tiền kiểm, hội tụ, cooldown, drain và restore.
+- Khi diễn giải scale ở S1/S3, đếm các cửa sổ đủ 5 giây bắt đầu từ hoặc sau
+  mốc hội tụ trong cùng pha. Cần hai cửa sổ liền nhau để đọc tác động sau
+  hội tụ. Những trial thiếu cặp đó vẫn được tính cho SLA nếu lịch chào tải
+  và log hợp lệ. Ghi `null` cho phép đo sau hội tụ thiếu bằng chứng.
+  [Bằng chứng kiểm tra cửa sổ sau scale](https://github.com/phuongchi938158-glitch/DATN/blob/35b3350f69cb266870c4c5a04c5acda59e98dbb3/mec-sdn-research/phase6-runtime.issue04-scale.Dx9rhfug/scale-summary.json)
 
 ## CLI và tái hiện thứ tự
 
@@ -77,7 +74,7 @@ hai, CLI trả mã 1 và chỉ ghi hai hàng.
 
 1. Nhận đủ hồ sơ Issue 04 ở cuối runbook và kiểm tra lab đã về snapshot
    nền. Xác nhận không có suite hoặc thao tác điều khiển lab khác đang chạy.
-2. Chốt và lưu SHA benchmark, YAML của cả bốn profile, ngưỡng vi phạm, seed,
+2. Xác minh và lưu SHA benchmark, hash YAML, ngưỡng vi phạm, seed,
    số lượt lặp, quy tắc loại trial và phiên bản Python. Chạy lại test offline
    và `validate-config` trên mục tiêu chính thức. Lưu SHA, hash YAML, cấu hình
    liên quan và phiên bản/image ID thực tế của worker, MEC và lab. Ghi lại mọi
@@ -96,22 +93,29 @@ hai, CLI trả mã 1 và chỉ ghi hai hàng.
 
 **Lệnh dành cho lần chạy chính thức sau bàn giao**
 
-Chạy một lần với từng bộ tham số đã chốt cho S1, S2, S3 và S4. Gán
-`OFFICIAL_PROFILE`, `SLA_VIOLATION_TARGET`, `BENCHMARK_REPEATS` và
-`BENCHMARK_SEED` theo hồ sơ. `BENCHMARK_RECORD` là thư mục hồ sơ mới cho
+Chạy một lần cho mỗi S1–S4. Gán `OFFICIAL_PROFILE` đúng đường dẫn
+trong ma trận. `BENCHMARK_RECORD` là thư mục hồ sơ mới cho
 một suite, với thư mục cha đã tồn tại. Dùng Bash từ `mec-sdn-research`.
 
 ```bash
 set -euo pipefail
 : "${KUBECONFIG:?Cần kubeconfig riêng của lab}"
 : "${OFFICIAL_PROFILE:?Cần YAML đã bàn giao}"
-: "${SLA_VIOLATION_TARGET:?Cần chốt ngưỡng vi phạm}"
-: "${BENCHMARK_REPEATS:?Cần chốt số lượt từ pilot}"
-: "${BENCHMARK_SEED:?Cần chốt seed}"
+PROFILE_SET_SHA=35b3350f69cb266870c4c5a04c5acda59e98dbb3
+SLA_VIOLATION_TARGET=0.05
+BENCHMARK_REPEATS=5
+BENCHMARK_SEED=6
 : "${BENCHMARK_RECORD:?Cần thư mục hồ sơ mới}"
 export KUBECONFIG PATH="$PWD/third_party/bin:$PATH" PYTHONPATH="$PWD/src"
 
+git cat-file -e "$PROFILE_SET_SHA^{commit}" || git fetch origin refs/pull/4/head
+case "$OFFICIAL_PROFILE" in
+  scenarios/s1_compute.yaml|scenarios/s2_network.yaml|scenarios/s3_combined.yaml|scenarios/s4_dynamic.yaml) ;;
+  *) printf 'Profile ngoài ma trận Issue 05\n' >&2; exit 1 ;;
+esac
+git show "$PROFILE_SET_SHA:mec-sdn-research/phase6-runtime.issue04-scale.Dx9rhfug/calibrated-sha256.txt" | sha256sum -c -
 mkdir -- "$BENCHMARK_RECORD"
+printf '%s\n' "$PROFILE_SET_SHA" > "$BENCHMARK_RECORD/profile-set-sha.txt"
 git rev-parse HEAD > "$BENCHMARK_RECORD/sha.txt"
 python3 --version > "$BENCHMARK_RECORD/python.txt"
 sha256sum -- "$OFFICIAL_PROFILE" config/defaults.yaml config/topology.yaml config/versions.yaml \
@@ -161,8 +165,11 @@ Chốt các quy tắc này trước khi mở kết quả chính thức. Ghi tấ
 log theo thứ tự thực thi với cờ hợp lệ và lý do loại. Loại khỏi so sánh chính
 trial lỗi, restore thiếu hoặc không khớp, sai cấu hình/snapshot, hoặc thiếu
 hay không khớp cửa sổ và số bản ghi chào tải. Giữ cả stdout/stderr và artifact
-thô của trial bị loại. Trial có timeout, SLA xấu, không đổi actuator hoặc
-không phục hồi vẫn được tính nếu có đủ bằng chứng và qua các kiểm tra trên.
+thô của trial bị loại. Giữ trial có timeout, SLA xấu, admitted thấp hoặc chưa phục hồi nếu
+lịch chào tải, log và restore hợp lệ. Đếm `inflight_limit` trong các vi phạm
+trên toàn bộ offered vì request chậm do MEC hoặc N6 quá tải có thể làm đầy các slot in-flight của worker.
+Chỉ loại vì bộ phát tải khi có bằng chứng lỗi độc lập, ví dụ worker thoát lỗi
+hoặc sai/mất bản ghi lịch phát. Ghi bằng chứng và lý do loại cho từng trial.
 `initial_profile_supported` là chỉ dấu chẩn đoán, ghi kèm bằng chứng pre-action;
 với profile dynamic trường này có thể là `null`.
 
@@ -182,7 +189,7 @@ và đường dẫn thư mục `NNN-policy`. Tách các phần bằng cùng kho�
 
 | Phần | Trường báo cáo và cách đọc |
 |---|---|
-| Chất lượng dịch vụ | `offered`, `violations`, `violation_ratio`, `goodput_rps` từ summary. Goodput là HTTP 200 hợp lệ mỗi giây tải, kể cả HTTP 200 trễ SLO. Tính p95 toàn trial theo nearest rank trên `latency_ms` của HTTP 200 hợp lệ trong `load.jsonl`. Ghi thêm `worst_window_p95_ms` nếu dùng p95 cửa sổ tệ nhất. Đếm lỗi theo `error` ở từng request, gồm `timeout`, `http_status`, `connection`, `invalid_response`, `scheduler_late` và `inflight_limit`. Ghi timeout như một nhóm con của tổng lỗi. |
+| Chất lượng dịch vụ | `offered`, `violations`, `violation_ratio`, `goodput_rps` từ summary và `admitted` từ `windows.csv`. Goodput là HTTP 200 hợp lệ mỗi giây tải, kể cả HTTP 200 trễ SLO. Tính p95 toàn trial theo nearest rank trên `latency_ms` của HTTP 200 hợp lệ trong `load.jsonl`. Ghi thêm `worst_window_p95_ms` nếu dùng p95 cửa sổ tệ nhất. Đếm lỗi theo `error` ở từng request, gồm `timeout`, `http_status`, `connection`, `invalid_response`, `scheduler_late` và `inflight_limit`. Ghi timeout như một nhóm con của tổng lỗi. |
 | Phục hồi | `sla_violation_episodes`, `sla_unrecovered_episodes`, `sla_longest_recovery_seconds` từ summary. Dùng `sla_episodes` trong trial để ghi pha, các index cửa sổ và thời lượng từng đợt. `duration_seconds` đo từ đầu cửa sổ vi phạm tới cuối chuỗi đạt SLA liên tiếp cùng pha. `recovery_seconds` đo từ lần thay đổi đầu tiên đã hội tụ tới cuối chuỗi xác nhận trong pha action, xét cửa sổ bắt đầu sau hoặc đúng mốc hội tụ. Trial `fixed` có thể phục hồi với `actions.json=[]` và `recovery_seconds=null`. |
 | Tài nguyên và quyết định | `ready_replica_seconds_sampled` kèm coverage (giây và % lịch tải), số quyết định (`len(actions.json)`), số yêu cầu thay đổi (`actions_attempted`), số thay đổi đã hội tụ (`actions_changed`), lý do `plan.action.reason` và actuator đích. Timeline N6 bắt đầu ở `initial.policing`. Với mỗi đổi rate ghi `started`, rate/burst đích, `observed.policing` và `converged` nếu có, rồi `after_restore.policing`. `converged` là mốc xác nhận snapshot chung của controller. Thời gian giữ rate nới trong lịch tải lấy giao các khoảng đã xác nhận với `[start_cửa_sổ_đầu, end_cửa_sổ_cuối]` nếu log đủ mốc để suy ra. Ghi khoảng bảo thủ và nguồn nếu chỉ suy được cận. Ghi `null` nếu thiếu mốc cần thiết. Bộ đếm drop/byte cung cấp bằng chứng datapath, còn rate thực tế và thời điểm restore cần readback riêng nếu muốn đo chính xác. |
 | Tính hợp lệ | `status`, `restored`, kết quả so snapshot, `error`, `restore_error`, số mẫu/lỗi theo nguồn, coverage và cờ loại cùng lý do. Ghi `null` cho chỉ số thiếu bằng chứng và nêu trường nào thiếu. |
@@ -226,24 +233,21 @@ Mẫu có một lượt nên IQR và độ phân tán theo lượt là `null` v�
 chênh lệch `joint` (ba cặp đều `null`). Với số liệu chính thức, lặp cùng
 bảng cho từng profile và dùng các lượt ghép như quy tắc ở trên.
 
-## Kiểm chứng offline tại SHA chuẩn bị
+## Kiểm chứng offline với bộ profile đã chốt
 
 Chạy từ `mec-sdn-research`.
 
 - `PYTHONPATH=src:services/mec/src python3 -m unittest discover -s tests -v`
   → **35/35 đạt**, gồm fixture tự phục hồi của `fixed` và kiểm tra log quyết định.
 - `PYTHONPATH=src python3 -m mec_orchestrator.experiments.cli validate-config scenarios/*.yaml`
-  → **4/4 pilot hợp lệ**, lần lượt 6/6/6/12 cửa sổ và 30/30/30/60 giây tải.
+  → **4/4 profile hợp lệ**, lần lượt 14/6/14/20 cửa sổ.
 - `PYTHONPATH=src python3 -m mec_orchestrator.experiments.cli run --help` và
   `smoke --help` đã đối chiếu tên cờ. Thứ tự seed và dừng suite đã kiểm tra
   với trial giả lập. Hai khối Bash qua `bash -n`. Đã tính lại các chỉ số
-  bảng mẫu từ fixture. Benchmark chính thức và tiền kiểm live chờ bàn giao.
+  bảng mẫu từ fixture. Tiền kiểm live chạy trước từng suite theo checklist.
 
-## Đầu vào đang chờ Issue 04
+## Hồ sơ bàn giao Issue 04
 
-| Cần nhận | Đối chiếu trước benchmark |
-|---|---|
-| SHA, đường dẫn YAML chính thức và cấu hình hiệu lực cho S1–S4 | Cập nhật ma trận, kiểm tra PR #1 còn trong SHA dùng chạy, chạy lại test và validator. Khoá load/SLO/ngưỡng/replica/rate-burst/giới hạn tài nguyên/cooldown theo từng suite. |
-| Bằng chứng bottleneck và lịch pha | Đối chiếu CPU throttling, OVS policing, đường UE và tải pilot theo mục tiêu từng profile. Giữ log pre-action và bằng chứng riêng cho các pha S4. |
-| Thời lượng trial thực tế và độ biến thiên qua các lượt pilot | Chốt số lượt lặp cho mỗi suite theo độ chính xác và ngân sách, ghi seed và thời gian dự kiến. |
-| Snapshot lab sau restore, limit thực tế, bằng chứng UE và N6 | So với snapshot nền; thực hiện checklist tiền kiểm trước khi phát tải chính thức. |
+Đọc [báo cáo hiệu chuẩn](https://github.com/phuongchi938158-glitch/DATN/blob/35b3350f69cb266870c4c5a04c5acda59e98dbb3/mec-sdn-research/docs/10-issue04-calibration.md) để đối chiếu
+bottleneck, các pha S4, độ dao động, giới hạn tài nguyên và snapshot sau restore.
+Bảng ma trận ở trên là cấu hình benchmark đã chốt.
