@@ -1,0 +1,4 @@
+scenarios/s1_compute.yaml: OK
+scenarios/s2_network.yaml: OK
+scenarios/s3_combined.yaml: OK
+scenarios/s4_dynamic.yaml: OK

@@ -1,0 +1,104 @@
+scenarios/s1_compute.yaml: OK
+scenarios/s2_network.yaml: OK
+scenarios/s3_combined.yaml: OK
+scenarios/s4_dynamic.yaml: OK
+2026-12-09T03:22:15+07:00 s1_compute START
+Evidence: /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue05.5ODnX5gq/s1_compute/run
+001 joint: complete
+001 network: complete
+001 compute: complete
+001 fixed: complete
+002 compute: complete
+002 network: complete
+002 joint: complete
+002 fixed: complete
+003 fixed: complete
+003 compute: complete
+003 network: complete
+003 joint: complete
+004 joint: complete
+004 compute: complete
+004 fixed: complete
+004 network: complete
+005 network: complete
+005 compute: complete
+005 fixed: complete
+005 joint: complete
+Evidence: /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue05.5ODnX5gq/s1_compute/smoke-after
+001 fixed: complete
+2026-12-09T03:51:09+07:00 s1_compute COMPLETE
+2026-12-09T03:51:09+07:00 s2_network START
+Evidence: /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue05.5ODnX5gq/s2_network/run
+001 joint: complete
+001 network: complete
+001 compute: complete
+001 fixed: complete
+002 compute: complete
+002 network: complete
+002 joint: complete
+002 fixed: complete
+003 fixed: complete
+003 compute: complete
+003 network: complete
+003 joint: complete
+004 joint: complete
+004 compute: complete
+004 fixed: complete
+004 network: complete
+005 network: complete
+005 compute: complete
+005 fixed: complete
+005 joint: complete
+Evidence: /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue05.5ODnX5gq/s2_network/smoke-after
+001 fixed: complete
+2026-12-09T04:12:15+07:00 s2_network COMPLETE
+2026-12-09T04:12:15+07:00 s3_combined START
+Evidence: /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue05.5ODnX5gq/s3_combined/run
+001 joint: complete
+001 network: complete
+001 compute: complete
+001 fixed: complete
+002 compute: complete
+002 network: complete
+002 joint: complete
+002 fixed: complete
+003 fixed: complete
+003 compute: complete
+003 network: complete
+003 joint: complete
+004 joint: complete
+004 compute: complete
+004 fixed: complete
+004 network: complete
+005 network: complete
+005 compute: complete
+005 fixed: complete
+005 joint: complete
+Evidence: /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue05.5ODnX5gq/s3_combined/smoke-after
+001 fixed: complete
+2026-12-09T04:47:21+07:00 s3_combined COMPLETE
+2026-12-09T04:47:21+07:00 s4_dynamic START
+Evidence: /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue05.5ODnX5gq/s4_dynamic/run
+001 joint: complete
+001 network: complete
+001 compute: complete
+001 fixed: complete
+002 compute: complete
+002 network: complete
+002 joint: complete
+002 fixed: complete
+003 fixed: complete
+003 compute: complete
+003 network: complete
+003 joint: complete
+004 joint: complete
+004 compute: complete
+004 fixed: complete
+004 network: complete
+005 network: complete
+005 compute: complete
+005 fixed: complete
+005 joint: complete
+Evidence: /home/pchi/DATN/mec-sdn-research/phase6-runtime.issue05.5ODnX5gq/s4_dynamic/smoke-after
+001 fixed: complete
+2026-12-09T05:26:52+07:00 s4_dynamic COMPLETE
